@@ -3,3 +3,60 @@ title: "JB"
 output: html_document
 ---
 
+Idea for interactive plot ---
+Interactive plot with dropdown menus to change the x-axis and change the y-axis. 
+X-axis options are ai_exposure, ai_exposure_language, ai_exposure_image.
+Y-axis options are median_starting_salary, median_salary_4yr.
+Make the base plot visually appealing and properly labeled, have the dropdown menus change the labels for the axes as well. 
+
+``` {r base plot}
+library(tidyverse)
+library(plotly)
+library(ggthemes)
+p <- ai_salary_majors %>%
+  ggplot(aes(x = ai_exposure, y = median_starting_salary, alpha = 0.8)) +
+  geom_point() +
+  theme_few()
+
+ggplotly(p)
+```
+
+``` {r dropdowns}
+ggplotly(p) %>%
+  layout(updatemenus = list(
+    list(type = "dropdown", x = 0.5, y = 2.5),
+    buttons = list(list(method = "update", args = list(
+      list(x = list(ai_salary_majors$ai_exposure_language)),
+      list(xaxis = list(title = "AI Exposure Language"))), 
+      label = "AI Language"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors$ai_exposure_image)),
+        list(xaxis = list(title = "AI Exposure Image"))),
+        label = "AI Image"),
+      list(method = "update", args = list(
+        list(y = list(ai_salary_majors$median_salary_4yr)),
+        list(yaxis = list(title = "Median Salary After 4 Years"))),
+        label = "4 Year Salary"))))
+```
+``` {r test}
+interactive <- ggplotly(p) %>%
+  layout(updatemenus = list(
+    list(y = 2.5,
+    buttons = list(list(method = "update", args = list(
+      list(x = list(ai_salary_majors$ai_exposure_language)),
+      list(xaxis = list(title = "AI Exposure Language"))), 
+      label = "AI Language"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors$ai_exposure)),
+        list(xaxis = list(title = "AI Exposure General"))),
+        label = "AI Exposure"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors$ai_exposure_image)),
+        list(xaxis = list(title = "AI Exposure Image"))),
+        label = "AI Image"))))),
+list(y = 3.5,
+       buttons = list(list(method = "update", args = list(
+        list(y = list(ai_salary_majors$median_salary_4yr)),
+        list(yaxis = list(title = "Median Salary After 4 Years"))),
+        label = "4 Year Salary")))
+```
