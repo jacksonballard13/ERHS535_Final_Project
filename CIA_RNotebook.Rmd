@@ -28,4 +28,42 @@ p <- ggplot(
   geom_point(aes(size = n_graduates), alpha = 0.5)
 ggplotly(p, tooltip = "label")
 ```
+```{r}
+pivot_ai_majors <- ai_salary_majors %>% 
+  pivot_longer(cols = c("ai_exposure", "ai_exposure_language", "ai_exposure_image"), 
+               names_to = "ai_expo_type", 
+               values_to = "values")
+
+pivot_ai_majors %>% 
+  filter(broad_field_short == "Parks & Recreation") %>% 
+  ggplot(aes(x = field_of_study, y = values)) + 
+  geom_bar() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+pivot_ai_majors %>% 
+  filter(broad_field_short == "Parks & Recreation") %>% 
+  group_by(field_of_study) %>%
+ggplot(aes(x = ai_expo_type, y = values)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  labs(title = "Grouped Barplot of Three Values",
+       x = "Variable", y = "Value") +
+  theme_minimal()
+  
+
+pivot_ai_majors %>%
+  filter(broad_field_short == "Parks & Recreation") %>%
+  ggplot(aes(x = field_of_study,
+             y = values,
+             fill = ai_expo_type)) +
+  geom_col(position = "dodge") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) +
+  labs(
+    x = "Major",
+    y = "Value",
+    fill = "AI Exposure Type"
+  )
+```
 
