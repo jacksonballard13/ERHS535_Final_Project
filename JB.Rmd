@@ -53,10 +53,10 @@ interactive <- ggplotly(p) %>%
       list(method = "update", args = list(
         list(x = list(ai_salary_majors$ai_exposure_image)),
         list(xaxis = list(title = "AI Exposure Image"))),
-        label = "AI Image"))))),
-list(y = 3.5,
+        label = "AI Image")))),
+list(list(y = 2.6,
        buttons = list(list(method = "update", args = list(
         list(y = list(ai_salary_majors$median_salary_4yr)),
         list(yaxis = list(title = "Median Salary After 4 Years"))),
-        label = "4 Year Salary")))
+        label = "4 Year Salary")))))
 ```
