@@ -238,6 +238,8 @@ ggplot(ai_salary_majors, aes(x = median_starting_salary, y = ai_exposure))+
   
 # looks a mess, try larger category bins?----------------------------
 # I also don't like all the labels, too busy 
+
+# START HERE TO USE THESE ----------------------------------------------
 ai_salary_majors_clean <- ai_salary_majors %>%
   mutate(broad_major_category = case_when(broad_field_short %in% 
                                             c("Computer Science", "Engineering", "Engineering Tech", "Mathematics & Statistics", "Physical Sciences", "Science Tech", "Architecture") ~ "STEM",

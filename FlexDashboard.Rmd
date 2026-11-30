@@ -1,0 +1,77 @@
+---
+title: "Dashboard"
+output: 
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: fill
+---
+
+```{r setup, include=FALSE}
+library(flexdashboard)
+library(tidyverse)
+library(RColorBrewer) # Madeline's figures 
+ai_salary_majors <- read_csv("data/ai_salary_majors.csv")
+major_occupations <- read_csv("data/ai_salary_majors.csv")
+```
+
+Column {data-width=650}
+-----------------------------------------------------------------------
+
+### Chart A
+
+```{r}
+ai_salary_majors_clean <- ai_salary_majors %>%
+  mutate(broad_major_category = case_when(broad_field_short %in% 
+                                            c("Computer Science", "Engineering", "Engineering Tech", "Mathematics & Statistics", "Physical Sciences", "Science Tech", "Architecture") ~ "STEM",
+                                          broad_field_short %in% c("Transportation","Construction Trades", "Mechanic & Repair Tech", "Precision Production")~ "Trades",
+                                          broad_field_short %in% c("Biological Sciences", "Health Professions", "Family & Consumer Sci", "Psychology", "Social Sciences") ~ "Health and Life Sciences",
+                                          broad_field_short %in% c("Business", "Communication", "Communications Tech", "Public Administration") ~ "Business and Policy",
+                                          broad_field_short %in% c("Natural Resources", "Parks & Recreation", "Natural Resources", "Agriculture") ~ "Nature",
+                                          broad_field_short %in% c("English", "Theology & Religion", "Area & Ethnic Studies", "Philosophy & Religion", "Education", "Visual & Performing Arts", "History", "Culinary & Personal Svc", "Library Science") ~ "Arts and Humanities",
+                                          broad_field_short %in% c("Interdisciplinary") ~ "Interdisciplinary",
+                                          broad_field_short %in% c("Homeland Security", "Foreign Languages", "Military Tech", "Legal") ~"Government and Legal")) 
+
+ggplot(ai_salary_majors_clean, aes(x = median_starting_salary, y = ai_exposure))+
+  geom_point(aes(color = broad_major_category), alpha = 0.6, size = 2)+
+  geom_smooth(method = "lm", color = "black", se = TRUE, linewidth = 0.8)+
+  scale_x_continuous(labels = scales::dollar)+
+  ggtitle("AI exposure felt by major categories versus starting salary")+
+  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
+  scale_color_brewer(palette = "Dark2")+
+  theme_bw()
+```
+
+Column {data-width=350}
+-----------------------------------------------------------------------
+
+### Chart B
+
+```{r}
+ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure, median), 
+                                   y = ai_exposure, fill = broad_major_category))+
+  geom_boxplot(alpha = 0.7, show.legend = FALSE)+
+  coord_flip()+
+  scale_fill_brewer(palette = "Dark2")+
+  labs(x = NULL, y = "AI Exposure (standardized)")+
+  ggtitle("Which Majors experience the most AI exposure?")+
+  theme_bw()
+```
+
+### Chart C
+
+```{r}
+ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
+  geom_point(aes(color = broad_major_category),alpha = 0.6) +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  facet_wrap(~ broad_major_category, nrow = 2, 
+             labeller =label_wrap_gen(width = 15)) +
+  scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
+                     breaks = c(30000, 60000, 90000)) +
+  scale_y_continuous(breaks = c(-1, 0,1))+
+  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
+  theme_bw()+
+  theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
+  ggtitle("Distribution of AI exposure versus salary within major groups")
+
+```
+
