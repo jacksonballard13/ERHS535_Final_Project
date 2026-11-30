@@ -12,6 +12,7 @@ library(tidyverse)
 library(RColorBrewer) # Madeline's figures 
 ai_salary_majors <- read_csv("data/ai_salary_majors.csv")
 major_occupations <- read_csv("data/ai_salary_majors.csv")
+a <- 1:10
 ```
 
 Column {data-width=650}
