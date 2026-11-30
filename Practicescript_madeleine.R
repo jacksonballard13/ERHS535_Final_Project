@@ -245,7 +245,21 @@ ai_salary_majors_clean <- ai_salary_majors %>%
                                           broad_field_short %in% c("Biological Sciences", "Health Professions", "Family & Consumer Sci", "Psychology", "Social Sciences") ~ "Health and Life Sciences",
                                           broad_field_short %in% c("Business", "Communication", "Communications Tech", "Public Administration") ~ "Business and Policy",
                                           broad_field_short %in% c("Natural Resources", "Parks & Recreation", "Natural Resources", "Agriculture") ~ "Nature",
-                                          broad_field_short %in% c("English", "Theology & Religion", "Area & Ethnic Studies", "Philosphy & Religion", "Education", "Visual & Performing Arts", "History", "Culinary & Personal Svc") ~ "Arts and Humanities",
+                                          broad_field_short %in% c("English", "Theology & Religion", "Area & Ethnic Studies", "Philosophy & Religion", "Education", "Visual & Performing Arts", "History", "Culinary & Personal Svc", "Library Science") ~ "Arts and Humanities",
+                                          broad_field_short %in% c("Interdisciplinary") ~ "Interdisciplinary",
                                           broad_field_short %in% c("Homeland Security", "Foreign Languages", "Military Tech", "Legal") ~"Government and Legal")) 
 
 # Cleaner graph -------------------------------------------
+install.packages(pkg = "RColorBrewer")
+library(RColorBrewer)
+ggplot(ai_salary_majors_clean, aes(x = median_starting_salary, y = ai_exposure))+
+  geom_point(aes(color = broad_major_category), alpha = 0.6, size = 2)+
+  geom_smooth(method = "lm", color = "black", se = TRUE, linewidth = 0.8)+
+  scale_x_continuous(labels = scales::dollar)+
+  ggtitle("AI exposure felt by major categories versus starting salary")+
+  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
+  scale_color_brewer(palette = "Dark2")+
+  theme_bw()
+  
+
+# in case i need it:------------------------------------------- 
