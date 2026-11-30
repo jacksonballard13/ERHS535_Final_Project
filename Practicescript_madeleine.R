@@ -260,6 +260,30 @@ ggplot(ai_salary_majors_clean, aes(x = median_starting_salary, y = ai_exposure))
   labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
   scale_color_brewer(palette = "Dark2")+
   theme_bw()
-  
 
-# in case i need it:------------------------------------------- 
+# this plot is a broad overview, and shows that salary does not predict ai exposure 
+# to break it down further, it may be interesting to look at each category ai exposure without salary
+
+ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure, median), 
+                                   y = ai_exposure, fill = broad_major_category))+
+  geom_boxplot(alpha = 0.7, show.legend = FALSE)+
+  coord_flip()+
+  scale_fill_brewer(palette = "Dark2")+
+  labs(x = NULL, y = "AI Exposure (standardized)")+
+  ggtitle("Which Majors experience the most AI exposure?")+
+  theme_bw()
+# this plot shows which categories have the most ai exposure 
+
+#ai exposure and salary: facet wrap of each category (internal distribution)
+ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
+  geom_point(aes(color = broad_major_category),alpha = 0.6) +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  facet_wrap(~ broad_major_category, nrow = 2, 
+             labeller =label_wrap_gen(width = 15)) +
+  scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
+                     breaks = c(30000, 60000, 90000)) +
+  scale_y_continuous(breaks = c(-1, 0,1))+
+  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
+  theme_bw()+
+  theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
+  ggtitle("Distribution of AI exposure versus salary within major groups")
