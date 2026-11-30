@@ -40,30 +40,38 @@ pivot_ai_majors %>%
   geom_bar() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
-pivot_ai_majors %>% 
-  filter(broad_field_short == "Parks & Recreation") %>% 
-  group_by(field_of_study) %>%
-ggplot(aes(x = ai_expo_type, y = values)) +
-  geom_bar(stat = "identity", position = "dodge") +
-  labs(title = "Grouped Barplot of Three Values",
-       x = "Variable", y = "Value") +
-  theme_minimal()
+#pivot_ai_majors %>% 
+ # filter(broad_field_short == "Parks & Recreation") %>% 
+ # group_by(field_of_study) %>%
+#ggplot(aes(x = ai_expo_type, y = values)) +
+ # geom_bar(stat = "identity", position = "dodge") +
+ # labs(title = "Grouped Barplot of Three Values",
+ #      x = "Variable", y = "Value") +
+#  theme_minimal()
   
 
 pivot_ai_majors %>%
-  filter(broad_field_short == "Parks & Recreation") %>%
+  filter(broad_field_short == "Education") %>% #it would be nice to have tabs for the different broad_field_short; currently just filtered to one to be manageable 
   ggplot(aes(x = field_of_study,
              y = values,
              fill = ai_expo_type)) +
   geom_col(position = "dodge") +
   theme_minimal() +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
-  ) +
-  labs(
-    x = "Major",
-    y = "Value",
-    fill = "AI Exposure Type"
-  )
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(x = "Major",
+       y = "Value",
+       fill = "AI Exposure Type") +
+  facet_wrap(~ broad_field_short)
+```
+```{r}
+state_data <- read_xlsx("Texas_Study_MajorsbyState.xlsx")
+d1 <- unique(state_data$`#1 Degree`)
+d2 <- unique(state_data$`#2 Degree`)
+d3 <- unique(state_data$`#3 Degree`)
+d4 <- unique(state_data$`#4 Degree`)
+d5 <- unique(state_data$`#5 Degree`)
+biglist <- c(d1, d2, d3, d4, d5)
+print(unique(biglist))
+print(unique(ai_salary_majors$broad_field_short))
 ```
 
