@@ -11,10 +11,21 @@ library(flexdashboard)
 library(tidyverse)
 library(RColorBrewer) # Madeline's figures 
 ai_salary_majors <- read_csv("data/ai_salary_majors.csv")
+<<<<<<< HEAD
 major_occupations <- read_csv("data/ai_salary_majors.csv") 
 b<-c(0,1) 
 b
+=======
+major_occupations <- read_csv("data/ai_salary_majors.csv")
+a <- 1:10
+>>>>>>> b256b035e0f9ebd39522604c5ae1a87fa1a387ed
 ```
+
+Madeline_graphs
+=======================================================================
+
+Row
+-----------------------------------------------------------------------
 
 Column {data-width=650}
 -----------------------------------------------------------------------
@@ -75,5 +86,42 @@ ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
   theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
   ggtitle("Distribution of AI exposure versus salary within major groups")
 
+```
+
+emma_graphs
+=======================================================================
+
+Row
+-----------------------------------------------------------------------
+
+Column {data-width=650}
+-----------------------------------------------------------------------
+
+### Chart A
+
+```{r}
+field_summary <- ai_salary_majors |>
+  group_by(broad_field_short) |>
+  filter(n() >= 4) |>
+  summarise(
+    yr1      = median(median_starting_salary),
+    yr4      = median(median_salary_4yr, na.rm = TRUE),
+    exposure = median(ai_exposure_percentile)
+  ) |>
+  mutate(broad_field_short = fct_reorder(broad_field_short, yr1))
+
+ggplot(field_summary, aes(y = broad_field_short)) +
+  geom_segment(aes(x = yr1, xend = yr4, yend = broad_field_short, color = exposure),
+               linewidth = 2.5) +
+  geom_point(aes(x = yr1, fill = "1 year out"), shape = 21, size = 3) +
+  geom_point(aes(x = yr4, fill = "4 years out"), shape = 21, size = 3) +
+  scale_color_gradient(low = "grey85", high = "firebrick", limits = c(0, 100),
+                       name = "AI exposure\n(median percentile)") +
+  scale_fill_manual(values = c("1 year out" = "white", "4 years out" = "black"),
+                    name = NULL) +
+  scale_x_continuous(labels = scales::dollar) +
+  labs(x = "Median salary", y = NULL,
+       title = "Pay growth by field, shaded by AI exposure") +
+  theme_minimal()
 ```
 

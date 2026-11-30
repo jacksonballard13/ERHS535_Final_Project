@@ -277,6 +277,9 @@ ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure
 # this plot shows which categories have the most ai exposure 
 
 #ai exposure and salary: facet wrap of each category (internal distribution)
+# reorder by something meaningful 
+# interactice component here? 
+# size of people in each each major? 
 ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
   geom_point(aes(color = broad_major_category),alpha = 0.6) +
   geom_smooth(method = "lm", se = TRUE, color = "black") +
