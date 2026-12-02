@@ -19,6 +19,7 @@ library(RColorBrewer) # Madeline's figures
 library(DT)
 library(plotly) # Jackson's figure
 library(ggthemes) # Jackson's figure
+library(purrr) #Madeleine's figure
 ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data 
 major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
@@ -45,14 +46,37 @@ ai_salary_majors_clean <- ai_salary_majors %>%
                                           broad_field_short %in% c("Interdisciplinary") ~ "Interdisciplinary",
                                           broad_field_short %in% c("Homeland Security", "Foreign Languages", "Military Tech", "Legal") ~"Government and Legal")) 
 
-ggplot(ai_salary_majors_clean, aes(x = median_starting_salary, y = ai_exposure))+
-  geom_point(aes(color = broad_major_category), alpha = 0.6, size = 2)+
-  geom_smooth(method = "lm", color = "black", se = TRUE, linewidth = 0.8)+
-  scale_x_continuous(labels = scales::dollar)+
-  ggtitle("AI exposure felt by major categories versus starting salary")+
-  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
-  scale_color_brewer(palette = "Dark2")+
-  theme_bw()
+#make totals for plot -----------------------------------------------------
+total_grad <- ai_salary_majors_clean %>%
+  group_by(broad_major_category) %>%
+  summarize(total = sum(n_graduates, na.rm = TRUE))
+
+#make labels for plot ---------------------------------------------------
+plot_total <- setNames(
+  paste0(stringr::str_wrap(total_grad$broad_major_category, 15), "\n(",
+         scales::comma(total_grad$total), " grads)"),
+  total_grad$broad_major_category)
+
+#reordering before adding to ggplot (too many things in ggplot code lol)-----
+facet_plot <- ai_salary_majors_clean %>%
+  mutate(broad_major_category = fct_reorder(broad_major_category, ai_exposure))
+
+#plotting all this:--------------------------------------------------------
+
+ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
+  geom_point(aes(color = broad_major_category), alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, color = "slategray") +
+  facet_wrap(~ broad_major_category, nrow = 2, 
+             labeller = labeller(broad_major_category = plot_total)) +
+  scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
+                     breaks = c(25000, 50000, 75000, 100000)) +
+  scale_y_continuous(breaks = c(-1, 0,1))+
+  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", 
+       color = "Major Category")+
+  theme_bw()+
+  theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
+  ggtitle("Differences in AI Exposure and Starting Salaries in Major Groups")
+
 ```
 
 
