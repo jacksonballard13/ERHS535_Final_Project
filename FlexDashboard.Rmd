@@ -1,6 +1,5 @@
 ---
 title: "ERHS 535 AI Ability and Job Overlap"
-runtime: shiny
 
 output: 
   flexdashboard::flex_dashboard:
@@ -10,7 +9,7 @@ output:
 
 ---
 
-```{r global, include=FALSE}
+```{r setup, include=FALSE}
 # load data in 'global' chunk so it can be shared by all users of the dashboard
 #library(flexdashboard) unsure if we need to call this -CIA 
 library(tidyverse)
@@ -126,7 +125,7 @@ Data
 datatable(ai_salary_majors_clean, class = 'cell-border stripe', 
           filter = 'top', options = list(pageLength = 25, autoWidth = TRUE), 
           caption = htmltools::tags$caption(
-          style = 'caption-side: bottom;text-align: center;',
+          style = 'caption-side: top;text-align: left;',
           'Table 1: ', htmltools::em('This is a simple caption for the table.')
           ))
 ```
