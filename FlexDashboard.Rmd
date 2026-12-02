@@ -1,11 +1,13 @@
 ---
 title: "ERHS 535 AI Ability and Job Overlap"
+runtime: shiny
+
 output: 
   flexdashboard::flex_dashboard:
     orientation: rows
-    storyboard: true
-    social: menu
+    vertical_layout: fill
     source_code: embed
+
 ---
 
 ```{r global, include=FALSE}
@@ -13,15 +15,13 @@ output:
 #library(flexdashboard) unsure if we need to call this -CIA 
 library(tidyverse)
 library(RColorBrewer) # Madeline's figures 
+library(DT)
 ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data 
 major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
 
 Madeline_graphs
 =======================================================================
-
-Row 
------------------------------------------------------------------------
 
 Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
 
@@ -51,7 +51,6 @@ ggplot(ai_salary_majors_clean, aes(x = median_starting_salary, y = ai_exposure))
   scale_color_brewer(palette = "Dark2")+
   theme_bw()
 ```
-
 
 
 ### Box Plot
@@ -88,11 +87,9 @@ ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
 emma_graphs
 =======================================================================
 
-Row
------------------------------------------------------------------------
 
 *** 
-Testing how documentation and instructions will look in the flexdashboard. 
+Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
 
 ### Chart A
 
@@ -120,5 +117,12 @@ ggplot(field_summary, aes(y = broad_field_short)) +
   labs(x = "Median salary", y = NULL,
        title = "Pay growth by field, shaded by AI exposure") +
   theme_minimal()
+```
+
+Data 
+=======================================================================
+
+```{r datatable}
+datatable(ai_salary_majors_clean, class = 'cell-border stripe')
 ```
 
