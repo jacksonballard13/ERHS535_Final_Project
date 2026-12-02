@@ -67,14 +67,23 @@ pivot_ai_majors %>%
   facet_wrap(~ broad_field_short)
 ```
 ```{r}
+library(readxl)
 state_data <- read_xlsx("Texas_Study_MajorsbyState.xlsx")
 d1 <- unique(state_data$`#1 Degree`)
 d2 <- unique(state_data$`#2 Degree`)
 d3 <- unique(state_data$`#3 Degree`)
 d4 <- unique(state_data$`#4 Degree`)
 d5 <- unique(state_data$`#5 Degree`)
-biglist <- c(d1, d2, d3, d4, d5)
+biglist <- c(d1, d2, d3, d4, d5) %>% 
+  sort()
 print(unique(biglist))
-print(unique(ai_salary_majors$broad_field_short))
+bfs <- (unique(ai_salary_majors$broad_field_short)) %>% 
+  sort()
+
+tabl <- tibble(biglist, bfs)
+
+full_join(
+  tibble(biglist = unique(biglist)),
+  tibble(bfs = bfs), keep = TRUE)
 ```
 
