@@ -13,6 +13,20 @@ X-axis options are ai_exposure, ai_exposure_language, ai_exposure_image.
 Y-axis options are median_starting_salary, median_salary_4yr.
 Make the base plot visually appealing and properly labeled, have the dropdown menus change the labels for the axes as well. 
 
+
+``` {r madeleine_code}
+ai_salary_majors_clean <- ai_salary_majors %>%
+  mutate(broad_major_category = case_when(broad_field_short %in% 
+                                            c("Computer Science", "Engineering", "Engineering Tech", "Mathematics & Statistics", "Physical Sciences", "Science Tech", "Architecture") ~ "STEM",
+                                          broad_field_short %in% c("Transportation","Construction Trades", "Mechanic & Repair Tech", "Precision Production")~ "Trades",
+                                          broad_field_short %in% c("Biological Sciences", "Health Professions", "Family & Consumer Sci", "Psychology", "Social Sciences") ~ "Health and Life Sciences",
+                                          broad_field_short %in% c("Business", "Communication", "Communications Tech", "Public Administration") ~ "Business and Policy",
+                                          broad_field_short %in% c("Natural Resources", "Parks & Recreation", "Natural Resources", "Agriculture") ~ "Nature",
+                                          broad_field_short %in% c("English", "Theology & Religion", "Area & Ethnic Studies", "Philosophy & Religion", "Education", "Visual & Performing Arts", "History", "Culinary & Personal Svc", "Library Science") ~ "Arts and Humanities",
+                                          broad_field_short %in% c("Interdisciplinary") ~ "Interdisciplinary",
+                                          broad_field_short %in% c("Homeland Security", "Foreign Languages", "Military Tech", "Legal") ~"Government and Legal")) 
+```
+
 ``` {r base plot}
 library(tidyverse)
 library(plotly)
