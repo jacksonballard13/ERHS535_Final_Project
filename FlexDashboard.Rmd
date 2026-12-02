@@ -1,29 +1,34 @@
 ---
-title: "Dashboard"
+title: "ERHS 535 AI Ability and Job Overlap"
 output: 
   flexdashboard::flex_dashboard:
-    orientation: columns
-    vertical_layout: fill
+    orientation: rows
+    storyboard: true
+    social: menu
+    source_code: embed
 ---
 
-```{r setup, include=FALSE}
-library(flexdashboard)
+```{r global, include=FALSE}
+# load data in 'global' chunk so it can be shared by all users of the dashboard
+#library(flexdashboard) unsure if we need to call this -CIA 
 library(tidyverse)
 library(RColorBrewer) # Madeline's figures 
-ai_salary_majors <- read_csv("data/ai_salary_majors.csv")
-major_occupations <- read_csv("data/ai_salary_majors.csv") 
+ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data 
+major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
 
 Madeline_graphs
 =======================================================================
 
-Row
+Row 
 -----------------------------------------------------------------------
 
-Column {data-width=650}
+Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
+
+Row {.tabset}
 -----------------------------------------------------------------------
 
-### Chart A
+### Scatter plot 
 
 ```{r}
 ai_salary_majors_clean <- ai_salary_majors %>%
@@ -47,10 +52,9 @@ ggplot(ai_salary_majors_clean, aes(x = median_starting_salary, y = ai_exposure))
   theme_bw()
 ```
 
-Column {data-width=350}
------------------------------------------------------------------------
 
-### Chart B
+
+### Box Plot
 
 ```{r}
 ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure, median), 
@@ -63,7 +67,7 @@ ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure
   theme_bw()
 ```
 
-### Chart C
+### Individual Majors
 
 ```{r}
 ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
@@ -87,8 +91,8 @@ emma_graphs
 Row
 -----------------------------------------------------------------------
 
-Column {data-width=650}
------------------------------------------------------------------------
+*** 
+Testing how documentation and instructions will look in the flexdashboard. 
 
 ### Chart A
 
