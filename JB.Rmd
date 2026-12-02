@@ -69,3 +69,17 @@ list(type = "dropdown", x = 0.1, y = 1.3,
           list(yaxis = list(title = "Median Starting Salary"))),
           label = "Starting Salary")))))
 ```
+
+
+``` {r cleaning}
+ai_salaries <- ai_salary_majors %>%
+  mutate(salary_growth = median_salary_4yr - median_starting_salary)
+
+ai_salaries %>%
+  ggplot(aes(x = ai_exposure, y = salary_growth)) +
+  geom_point() +
+  theme_few() +
+  geom_smooth(method = "lm")
+```
+lm(salary_growth ~ ai_exposure, data = ai_salaries)
+  
