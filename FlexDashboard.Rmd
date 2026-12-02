@@ -123,6 +123,11 @@ Data
 =======================================================================
 
 ```{r datatable}
-datatable(ai_salary_majors_clean, class = 'cell-border stripe')
+datatable(ai_salary_majors_clean, class = 'cell-border stripe', 
+          filter = 'top', options = list(pageLength = 25, autoWidth = TRUE), 
+          caption = htmltools::tags$caption(
+          style = 'caption-side: bottom;text-align: center;',
+          'Table 1: ', htmltools::em('This is a simple caption for the table.')
+          ))
 ```
 
