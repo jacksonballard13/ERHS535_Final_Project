@@ -19,7 +19,7 @@ library(plotly)
 library(ggthemes)
 p <- ai_salary_majors %>%
   ggplot(aes(x = ai_exposure, y = median_starting_salary, alpha = 0.8)) +
-  geom_point() +
+  geom_point(color = "blue") +
   theme_few()
 
 ggplotly(p)
