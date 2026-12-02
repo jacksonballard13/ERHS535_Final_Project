@@ -20,7 +20,7 @@ ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data
 major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
 
-Madeline_graphs
+Madeline's Graphs
 =======================================================================
 
 Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
@@ -84,7 +84,7 @@ ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
 
 ```
 
-emma_graphs
+Emma's Graphs
 =======================================================================
 
 
