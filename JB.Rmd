@@ -3,6 +3,10 @@ title: "JB"
 output: html_document
 ---
 
+```{r, message=FALSE}
+source("Setup.R")
+```
+
 Idea for interactive plot ---
 Interactive plot with dropdown menus to change the x-axis and change the y-axis. 
 X-axis options are ai_exposure, ai_exposure_language, ai_exposure_image.
@@ -32,8 +36,9 @@ ggplotly(p) %>%
       list(method = "update", args = list(
         list(x = list(ai_salary_majors$ai_exposure_image)),
         list(xaxis = list(title = "AI Exposure Image"))),
-        label = "AI Image"),
-      list(method = "update", args = list(
+        label = "AI Image"))),
+      list(type = "dropdown", x = 0.6, y = 2.5,
+      buttons = list(list(method = "update", args = list(
         list(y = list(ai_salary_majors$median_salary_4yr)),
         list(yaxis = list(title = "Median Salary After 4 Years"))),
         label = "4 Year Salary"))))
@@ -41,7 +46,7 @@ ggplotly(p) %>%
 ``` {r test}
 interactive <- ggplotly(p) %>%
   layout(updatemenus = list(
-    list(y = 2.5,
+    list(type = "dropdown", x = 0.1, y = 1.5,
     buttons = list(list(method = "update", args = list(
       list(x = list(ai_salary_majors$ai_exposure_language)),
       list(xaxis = list(title = "AI Exposure Language"))), 
@@ -53,10 +58,65 @@ interactive <- ggplotly(p) %>%
       list(method = "update", args = list(
         list(x = list(ai_salary_majors$ai_exposure_image)),
         list(xaxis = list(title = "AI Exposure Image"))),
-        label = "AI Image")))),
-list(list(y = 2.6,
+        label = "AI Image"))),
+list(type = "dropdown", x = 0.1, y = 1.3,
        buttons = list(list(method = "update", args = list(
         list(y = list(ai_salary_majors$median_salary_4yr)),
         list(yaxis = list(title = "Median Salary After 4 Years"))),
-        label = "4 Year Salary")))))
+        label = "4 Year Salary"),
+        list(method = "update", args = list(
+          list(y = list(ai_salary_majors$median_starting_salary)),
+          list(yaxis = list(title = "Median Starting Salary"))),
+          label = "Starting Salary")))))
+```
+
+``` {r hahaha}
+ggplotly(p) %>%
+  layout(
+    updatemenus = list(
+
+      # X-axis dropdown
+      list(
+        type = "dropdown",
+        x = 0.4,
+        y = 1.15,
+        buttons = list(
+          list(
+            method = "update",
+            args = list(
+              list(x = list(ai_salary_majors$ai_exposure_language)),
+              list(xaxis = list(title = "AI Exposure Language"))
+            ),
+            label = "AI Language"
+          ),
+          list(
+            method = "update",
+            args = list(
+              list(x = list(ai_salary_majors$ai_exposure_image)),
+              list(xaxis = list(title = "AI Exposure Image"))
+            ),
+            label = "AI Image"
+          )
+        )
+      ),
+
+      # Y-axis dropdown
+      list(
+        type = "dropdown",
+        x = 0.7,
+        y = 1.15,
+        buttons = list(
+          list(
+            method = "update",
+            args = list(
+              list(y = list(ai_salary_majors$median_salary_4yr)),
+              list(yaxis = list(title = "Median Salary After 4 Years"))
+            ),
+            label = "4 Year Salary"
+          )
+        )
+      )
+
+    )
+  )
 ```
