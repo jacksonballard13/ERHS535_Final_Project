@@ -51,7 +51,7 @@ ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure
 #ai exposure and salary: facet wrap of each category (internal distribution)
 # reorder by something meaningful- done, organized by exposure level 
 # interactice component here? 
-# size of people in each each major? 
+# size of people in each each major? - added to faceted plot 
 
 #GOOD FACET PLOT START CODE HERE------------------------------------------------
 
