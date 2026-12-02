@@ -53,7 +53,7 @@ ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure
 # interactice component here? 
 # size of people in each each major? 
 
-#GOOD FACET PLOT:
+#GOOD FACET PLOT START CODE HERE------------------------------------------------
 
 library(dplyr)
 #make totals for plot 
@@ -74,9 +74,10 @@ facet_plot <- ai_salary_majors_clean %>%
 #plotting all this:
 library(ggthemes)
 library(RColorBrewer)
+
 ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
-  geom_point(aes(color = broad_major_category),alpha = 0.6) +
-  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  geom_point(aes(color = broad_major_category), alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, color = "slategray") +
   facet_wrap(~ broad_major_category, nrow = 2, 
              labeller = labeller(broad_major_category = plot_total)) +
   scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
