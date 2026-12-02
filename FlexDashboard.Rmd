@@ -1,5 +1,6 @@
 ---
 title: "ERHS 535 AI Ability and Job Overlap"
+runtime: shiny 
 
 output: 
   flexdashboard::flex_dashboard:
@@ -7,14 +8,17 @@ output:
     vertical_layout: fill
     source_code: embed
 
+
 ---
 
-```{r setup, include=FALSE}
+```{r global, include=FALSE}
 # load data in 'global' chunk so it can be shared by all users of the dashboard
 #library(flexdashboard) unsure if we need to call this -CIA 
 library(tidyverse)
 library(RColorBrewer) # Madeline's figures 
 library(DT)
+library(plotly) # Jackson's figure
+library(ggthemes) # Jackson's figure
 ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data 
 major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
@@ -117,6 +121,54 @@ ggplot(field_summary, aes(y = broad_field_short)) +
        title = "Pay growth by field, shaded by AI exposure") +
   theme_minimal()
 ```
+
+Jackson's Graph
+=======================================================================
+
+Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
+
+``` {r base plot}
+p <- ai_salary_majors %>%
+  ggplot(aes(x = ai_exposure, y = median_starting_salary, alpha = 0.8,
+             color = broad_field_short)) +
+  geom_point() +
+  theme_few()
+
+ggplotly(p)
+```
+
+
+Row {data-width=7}
+-----------------------------------------------------------------------
+
+``` {r test}
+interactive <- ggplotly(p) %>%
+  layout(updatemenus = list(
+    list(type = "dropdown", x = 0.1, y = 1.5,
+    buttons = list(list(method = "update", args = list(
+      list(x = list(ai_salary_majors$ai_exposure_language)),
+      list(xaxis = list(title = "AI Exposure Language"))), 
+      label = "AI Language"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors$ai_exposure)),
+        list(xaxis = list(title = "AI Exposure General"))),
+        label = "AI Exposure"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors$ai_exposure_image)),
+        list(xaxis = list(title = "AI Exposure Image"))),
+        label = "AI Image"))),
+list(type = "dropdown", x = 0.1, y = 1.3,
+       buttons = list(list(method = "update", args = list(
+        list(y = list(ai_salary_majors$median_salary_4yr)),
+        list(yaxis = list(title = "Median Salary After 4 Years"))),
+        label = "4 Year Salary"),
+        list(method = "update", args = list(
+          list(y = list(ai_salary_majors$median_starting_salary)),
+          list(yaxis = list(title = "Median Starting Salary"))),
+          label = "Starting Salary")))))
+interactive
+```
+
 
 Data 
 =======================================================================
