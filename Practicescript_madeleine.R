@@ -49,18 +49,41 @@ ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure
 # this plot shows which categories have the most ai exposure 
 
 #ai exposure and salary: facet wrap of each category (internal distribution)
-# reorder by something meaningful 
+# reorder by something meaningful- done, organized by exposure level 
 # interactice component here? 
 # size of people in each each major? 
-ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
+
+#GOOD FACET PLOT:
+
+library(dplyr)
+#make totals for plot 
+total_grad <- ai_salary_majors_clean %>%
+  group_by(broad_major_category) %>%
+  summarize(total = sum(n_graduates, na.rm = TRUE))
+library(purrr)
+#make labels for plot 
+plot_total <- setNames(
+  paste0(stringr::str_wrap(total_grad$broad_major_category, 15), "\n(",
+         scales::comma(total_grad$total), " grads)"),
+  total_grad$broad_major_category)
+
+#reordering before adding to ggplot (too many things in ggplot code lol)
+facet_plot <- ai_salary_majors_clean %>%
+  mutate(broad_major_category = fct_reorder(broad_major_category, ai_exposure))
+
+#plotting all this:
+library(ggthemes)
+library(RColorBrewer)
+ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
   geom_point(aes(color = broad_major_category),alpha = 0.6) +
   geom_smooth(method = "lm", se = TRUE, color = "black") +
   facet_wrap(~ broad_major_category, nrow = 2, 
-             labeller =label_wrap_gen(width = 15)) +
+             labeller = labeller(broad_major_category = plot_total)) +
   scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
-                     breaks = c(30000, 60000, 90000)) +
+                     breaks = c(25000, 50000, 75000, 100000)) +
   scale_y_continuous(breaks = c(-1, 0,1))+
-  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
+  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", 
+       color = "Major Category")+
   theme_bw()+
   theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
-  ggtitle("Distribution of AI exposure versus salary within major groups")
+  ggtitle("Differences in AI Exposure and Starting Salaries in Major Groups")
