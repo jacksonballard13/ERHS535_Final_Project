@@ -83,14 +83,34 @@ ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
 ### Box Plot
 
 ```{r}
-ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure, median), 
-                                   y = ai_exposure, fill = broad_major_category))+
-  geom_boxplot(alpha = 0.7, show.legend = FALSE)+
-  coord_flip()+
-  scale_fill_brewer(palette = "Dark2")+
-  labs(x = NULL, y = "AI Exposure (standardized)")+
-  ggtitle("Which Majors experience the most AI exposure?")+
-  theme_bw()
+# additional set-up for plotly ---------------------------------------------
+
+ai_exposure_by_major <- ai_salary_majors_clean %>%
+  mutate(major_cat = fct_reorder(broad_major_category, ai_exposure, median)) %>%
+  group_by(major_cat) %>%
+  mutate(q1 = quantile(ai_exposure, .25),
+         q3 = quantile(ai_exposure, .75),
+         is_outlier = ai_exposure < q1 - 1.5 * (q3 - q1) | ai_exposure > q3 + 1.5 * (q3 - q1)
+  ) %>%
+  ungroup()
+# making ggplot for plotly ------------------------------------------------
+exposure_major_plot <- ggplot(ai_exposure_by_major,
+                              aes(x = major_cat, y = ai_exposure, fill = major_cat)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
+  geom_point(data = filter(ai_exposure_by_major, is_outlier),
+             aes(text = paste0("<b>", broad_field_short, "</b>",
+                               "<br>AI exposure: ", round(ai_exposure, 2),
+                               "<br>Starting salary: ", scales::dollar(median_starting_salary),
+                               "<br>Salary after 4 yrs: ", scales::dollar(median_salary_4yr))),
+             color = "grey30", alpha = 0.7, size = 1.5) +
+  coord_flip() +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(x = NULL, y = "AI Exposure (standardized)",
+       title = "Which majors experience the most AI exposure?") +
+  theme_bw() +
+  theme(legend.position = "none")
+# adding to plotly --------------------------------------------------------
+ggplotly(exposure_major_plot, tooltip = "text")
 ```
 
 ### Individual Majors
