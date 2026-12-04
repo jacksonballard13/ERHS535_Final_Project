@@ -38,14 +38,69 @@ ggplot(ai_salary_majors_clean, aes(x = median_starting_salary, y = ai_exposure))
 # this plot is a broad overview, and shows that salary does not predict ai exposure 
 # to break it down further, it may be interesting to look at each category ai exposure without salary
 
-ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure, median), 
+
+library(ggrepel)
+# repel data - high and low ai exposures ---------------------------------------
+repel_exposure <- ai_salary_majors_clean %>%
+  group_by(broad_major_category)%>%
+  slice_max(ai_exposure, n = 1, with_ties = FALSE) %>%
+  bind_rows(
+    ai_salary_majors_clean %>%
+      group_by(broad_major_category) %>%
+      slice_min(ai_exposure, n = 1, with_ties = FALSE)) %>%
+  ungroup()
+# plotting --------------------------------------------------------------------
+ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category,
+                                               ai_exposure, median), 
                                    y = ai_exposure, fill = broad_major_category))+
   geom_boxplot(alpha = 0.7, show.legend = FALSE)+
   coord_flip()+
   scale_fill_brewer(palette = "Dark2")+
   labs(x = NULL, y = "AI Exposure (standardized)")+
   ggtitle("Which Majors experience the most AI exposure?")+
+  geom_text_repel(data = filter(repel_exposure), aes(label = broad_field_short), 
+                  size = 2.5, max.overlaps = 20, color = "black")+
   theme_bw()
+
+# trying this with plotly to see if i like it better --------------------------
+install.packages(pkg = "plotly")
+library(plotly)
+library(RColorBrewer)
+
+ai_exposure_by_major <- ai_salary_majors_clean %>%
+  mutate(major_cat = fct_reorder(broad_major_category, ai_exposure, median)) %>%
+  group_by(major_cat) %>%
+  mutate(q1 = quantile(ai_exposure, .25),
+         q3 = quantile(ai_exposure, .75),
+         is_outlier = ai_exposure < q1 - 1.5 * (q3 - q1) | ai_exposure > q3 + 1.5 * (q3 - q1)
+  ) %>%
+  ungroup()
+
+exposure_major_plot <- ggplot(ai_exposure_by_major,
+                              aes(x = major_cat, y = ai_exposure, fill = major_cat)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
+  geom_point(data = filter(ai_exposure_by_major, is_outlier),
+             aes(text = paste0("<b>", broad_field_short, "</b>",
+                               "<br>AI exposure: ", round(ai_exposure, 2),
+                               "<br>Starting salary: ", scales::dollar(median_starting_salary),
+                               "<br>Salary after 4 yrs: ", scales::dollar(median_salary_4yr))),
+             color = "grey30", alpha = 0.7, size = 1.5) +
+  coord_flip() +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(x = NULL, y = "AI Exposure (standardized)",
+       title = "Which majors experience the most AI exposure?") +
+  theme_bw() +
+  theme(legend.position = "none")
+
+ggplotly(exposure_major_plot, tooltip = "text")
+
+
+
+
+
+
+
+
 # this plot shows which categories have the most ai exposure 
 
 #ai exposure and salary: facet wrap of each category (internal distribution)
