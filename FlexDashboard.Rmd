@@ -216,6 +216,9 @@ interactive
 
 Data 
 =======================================================================
+Todo: 
+- Hide CIP4 column from rendered table
+- Rename columns for people viewing
 
 ```{r datatable}
 datatable(ai_salary_majors_clean, class = 'cell-border stripe', 
