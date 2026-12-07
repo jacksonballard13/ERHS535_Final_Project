@@ -27,12 +27,13 @@ major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 Madeleine's Graphs
 =======================================================================
 
+
 Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
 
 Row {.tabset}
 -----------------------------------------------------------------------
 
-### Facet plots
+### Facet plots 
 
 ```{r, fig.width = 9}
 ai_salary_majors_clean <- ai_salary_majors %>%
