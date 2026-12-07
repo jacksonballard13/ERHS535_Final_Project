@@ -33,8 +33,8 @@ library(plotly)
 library(ggthemes)
 library(stringr)
 p <- ai_salary_majors_clean %>%
-  ggplot(aes(x = ai_exposure, y = median_starting_salary, color = broad_major_category)) +
-  geom_point(alpha = 0.8) +
+  ggplot(aes(x = ai_exposure, y = median_starting_salary)) +
+  geom_point(alpha = 0.8, color = "lightblue") +
   theme_few() +
   labs(x = "AI Exposure General", y = "Median Starting Salary") +
   ggtitle("AI Exposure and Median Salaries by Broad Major Categories")
@@ -48,26 +48,41 @@ interactive <- ggplotly(p) %>%
   layout(updatemenus = list(
     list(type = "dropdown", x = 0.1, y = 1.5,
     buttons = list(list(method = "update", args = list(
-        list(x = list(ai_salary_majors$ai_exposure)),
-        list(xaxis = list(title = "AI Exposure General"))),
-        label = "AI Exposure"),
+        list(x = list(ai_salary_majors_clean$ai_exposure),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Exposure General"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Exposure & Starting Salary"),
         list(method = "update", args = list(
-      list(x = list(ai_salary_majors$ai_exposure_language)),
-      list(xaxis = list(title = "AI Exposure Language"))), 
-      label = "AI Language"),
+      list(x = list(ai_salary_majors_clean$ai_exposure),
+           y = list(ai_salary_majors_clean$median_salary_4yr)),
+      list(xaxis = list(title = "AI Exposure General"),
+           yaxis = list(title = "Median 4 Year Salary"))), 
+      label = "AI Exposure & 4 Year Salary"),
       list(method = "update", args = list(
-        list(x = list(ai_salary_majors$ai_exposure_image)),
-        list(xaxis = list(title = "AI Exposure Image"))),
-        label = "AI Image"))),
-list(type = "dropdown", x = 0.3, y = 1.5,
-       buttons = list(list(method = "update", args = list(
-        list(y = list(ai_salary_majors$median_salary_4yr)),
-        list(yaxis = list(title = "Median Salary After 4 Years"))),
-        label = "4 Year Salary"),
-        list(method = "update", args = list(
-          list(y = list(ai_salary_majors$median_starting_salary)),
-          list(yaxis = list(title = "Median Starting Salary"))),
-          label = "Starting Salary")))))
+        list(x = list(ai_salary_majors_clean$ai_exposure_image),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Exposure Image"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Image & Starting Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_image),
+             y = list(ai_salary_majors_clean$median_salary_4yr)),
+        list(xaxis = list(title = "AI Exposure Image"),
+             yaxis = list(title = "Median 4 Year Salary"))),
+        label = "AI Image & 4 Year Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_language),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Language"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Language & Starting Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_language),
+             y = list(ai_salary_majors_clean$median_salary_4yr)),
+        list(xaxis = list(title = "AI Language"),
+             yaxis = list(title = "Median 4 Year Salary"))),
+        label = "AI Language & 4 Year Salary")))))
 ```
 
 
