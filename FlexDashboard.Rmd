@@ -171,7 +171,7 @@ Jackson's Graph
 
 Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
 
-``` {r base plot}
+``` {r base plot, echo = FALSE}
 library(tidyverse)
 library(plotly)
 library(ggthemes)
@@ -190,7 +190,7 @@ ggplotly(p)
 Row {data-width=7}
 -----------------------------------------------------------------------
 
-``` {r test}
+``` {r interactive_plot, fig.width = 10}
 interactive <- ggplotly(p) %>%
   layout(updatemenus = list(
     list(type = "dropdown", x = 0.1, y = 1.5,
