@@ -109,8 +109,9 @@ interactive
 Madeleine's + Emma's Graphs
 =======================================================================
 
+These charts compare how exposed college majors are to AI with what their graduates earn. Pay rises in every field over the first four years, and high-exposure fields show up at both ends of the pay range, with Math & Statistics near the top and English near the bottom. That suggests exposure says little about earnings. By broad group, most majors are well above average in exposure, Nature is near average, and Trades is the only clearly low group. Within groups, better-paying Business majors tend to be more exposed and better-paying Government & Legal majors less so, while most other groups show no clear pattern. "Exposure" measures how much a field's tasks overlap with what AI can do, not whether its jobs will be lost.
 
-Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
+Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information.  
 
 Column
 -----------------------------------------------------------------------
