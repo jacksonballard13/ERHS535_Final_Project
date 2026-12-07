@@ -4,7 +4,7 @@ runtime: shiny
 
 output: 
   flexdashboard::flex_dashboard:
-    orientation: rows
+    orientation: columns
     vertical_layout: fill
     source_code: embed
 
@@ -58,7 +58,7 @@ p <- ai_salary_majors_clean %>%
 ggplotly(p)
 ```
 
-Row {data-width=7}
+Row
 -----------------------------------------------------------------------
 
 ``` {r interactive_plot, fig.height = 7.5, fig.width = 14}
@@ -112,7 +112,7 @@ Madeleine's + Emma's Graphs
 
 Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
 
-Row 
+Column
 -----------------------------------------------------------------------
 
 ### Facet plots 
@@ -185,6 +185,9 @@ exposure_major_plot <- ggplot(ai_exposure_by_major,
 # adding to plotly --------------------------------------------------------
 ggplotly(exposure_major_plot, tooltip = "text")
 ```
+
+Column
+-----------------------------------------------------------------------
 
 ### Chart A
 
