@@ -19,7 +19,7 @@ library(RColorBrewer) # Madeline's figures
 library(DT)
 library(plotly) # Jackson's figure
 library(ggthemes) # Jackson's figure
-library(purrr) #Madeleine's figure
+library(purrr) # Madeleine's figure
 ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data 
 major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
@@ -32,9 +32,9 @@ Testing how text will appear in the dashboard. blahblah blah blahblah blah  blah
 Row {.tabset}
 -----------------------------------------------------------------------
 
-### Scatter plot 
+### Facet plots
 
-```{r}
+```{r, fig.width = 8}
 ai_salary_majors_clean <- ai_salary_majors %>%
   mutate(broad_major_category = case_when(broad_field_short %in% 
                                             c("Computer Science", "Engineering", "Engineering Tech", "Mathematics & Statistics", "Physical Sciences", "Science Tech", "Architecture") ~ "STEM",
@@ -113,23 +113,7 @@ exposure_major_plot <- ggplot(ai_exposure_by_major,
 ggplotly(exposure_major_plot, tooltip = "text")
 ```
 
-### Individual Majors
 
-```{r}
-ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
-  geom_point(aes(color = broad_major_category),alpha = 0.6) +
-  geom_smooth(method = "lm", se = TRUE, color = "black") +
-  facet_wrap(~ broad_major_category, nrow = 2, 
-             labeller =label_wrap_gen(width = 15)) +
-  scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
-                     breaks = c(30000, 60000, 90000)) +
-  scale_y_continuous(breaks = c(-1, 0,1))+
-  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
-  theme_bw()+
-  theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
-  ggtitle("Distribution of AI exposure versus salary within major groups")
-
-```
 
 Emma's Graphs
 =======================================================================
