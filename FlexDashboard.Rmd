@@ -11,14 +11,7 @@ library(flexdashboard)
 library(tidyverse)
 library(RColorBrewer) # Madeline's figures 
 ai_salary_majors <- read_csv("data/ai_salary_majors.csv")
-<<<<<<< HEAD
 major_occupations <- read_csv("data/ai_salary_majors.csv") 
-b<-c(0,1) 
-b
-=======
-major_occupations <- read_csv("data/ai_salary_majors.csv")
-a <- 1:10
->>>>>>> b256b035e0f9ebd39522604c5ae1a87fa1a387ed
 ```
 
 Madeline_graphs
