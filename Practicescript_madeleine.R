@@ -143,3 +143,11 @@ ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
   theme_bw()+
   theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
   ggtitle("Differences in AI Exposure and Starting Salaries in Major Groups")
+
+
+# words for dashboard brainstorm --------------------------------------------
+
+# Explore trends in AI exposure and salary across major groups. All majors have
+# been categorized into 8 groups for cleaner comparisons and improved readability. 
+# Using the boxplot, compare AI exposure distribution within major categories. 
+# hover over outliers and boxes for more detailed information! 
