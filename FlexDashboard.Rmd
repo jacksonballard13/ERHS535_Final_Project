@@ -24,18 +24,7 @@ ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data
 major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
 
-Madeleine's Graphs
-=======================================================================
-
-
-Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
-
-Row {.tabset}
------------------------------------------------------------------------
-
-### Facet plots 
-
-```{r, fig.width = 9}
+```{r}
 ai_salary_majors_clean <- ai_salary_majors %>%
   mutate(broad_major_category = case_when(broad_field_short %in% 
                                             c("Computer Science", "Engineering", "Engineering Tech", "Mathematics & Statistics", "Physical Sciences", "Science Tech", "Architecture") ~ "STEM",
@@ -46,6 +35,89 @@ ai_salary_majors_clean <- ai_salary_majors %>%
                                           broad_field_short %in% c("English", "Theology & Religion", "Area & Ethnic Studies", "Philosophy & Religion", "Education", "Visual & Performing Arts", "History", "Culinary & Personal Svc", "Library Science") ~ "Arts and Humanities",
                                           broad_field_short %in% c("Interdisciplinary") ~ "Interdisciplinary",
                                           broad_field_short %in% c("Homeland Security", "Foreign Languages", "Military Tech", "Legal") ~"Government and Legal")) 
+
+```
+
+Jackson's Graph
+=======================================================================
+
+Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
+
+``` {r base plot, include = FALSE}
+library(tidyverse)
+library(plotly)
+library(ggthemes)
+library(stringr)
+p <- ai_salary_majors_clean %>%
+  ggplot(aes(x = ai_exposure, y = median_starting_salary)) +
+  geom_point(alpha = 0.8, color = "lightblue") +
+  theme_few() +
+  labs(x = "AI Exposure General", y = "Median Starting Salary") +
+  ggtitle("AI Exposure and Median Salaries by Broad Major Categories")
+
+ggplotly(p)
+```
+
+Row {data-width=7}
+-----------------------------------------------------------------------
+
+``` {r interactive_plot, fig.height = 7.5, fig.width = 14}
+interactive <- ggplotly(p) %>%
+  layout(updatemenus = list(
+    list(type = "dropdown", x = 0.1, y = 1.5,
+    buttons = list(list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Exposure General"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Exposure & Starting Salary"),
+        list(method = "update", args = list(
+      list(x = list(ai_salary_majors_clean$ai_exposure),
+           y = list(ai_salary_majors_clean$median_salary_4yr)),
+      list(xaxis = list(title = "AI Exposure General"),
+           yaxis = list(title = "Median 4 Year Salary"))), 
+      label = "AI Exposure & 4 Year Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_image),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Exposure Image"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Image & Starting Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_image),
+             y = list(ai_salary_majors_clean$median_salary_4yr)),
+        list(xaxis = list(title = "AI Exposure Image"),
+             yaxis = list(title = "Median 4 Year Salary"))),
+        label = "AI Image & 4 Year Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_language),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Language"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Language & Starting Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_language),
+             y = list(ai_salary_majors_clean$median_salary_4yr)),
+        list(xaxis = list(title = "AI Language"),
+             yaxis = list(title = "Median 4 Year Salary"))),
+        label = "AI Language & 4 Year Salary")))))
+interactive
+```
+
+
+
+Madeleine's + Emma's Graphs
+=======================================================================
+
+
+Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
+
+Row 
+-----------------------------------------------------------------------
+
+### Facet plots 
+
+```{r, fig.width = 9}
 
 #make totals for plot -----------------------------------------------------
 total_grad <- ai_salary_majors_clean %>%
@@ -114,15 +186,6 @@ exposure_major_plot <- ggplot(ai_exposure_by_major,
 ggplotly(exposure_major_plot, tooltip = "text")
 ```
 
-
-
-Emma's Graphs
-=======================================================================
-
-
-*** 
-Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
-
 ### Chart A
 
 ```{r}
@@ -150,74 +213,6 @@ ggplot(field_summary, aes(y = broad_field_short)) +
        title = "Pay growth by field, shaded by AI exposure") +
   theme_minimal()
 ```
-
-Jackson's Graph
-=======================================================================
-
-Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
-
-``` {r base plot, include = FALSE}
-library(tidyverse)
-library(plotly)
-library(ggthemes)
-library(stringr)
-p <- ai_salary_majors_clean %>%
-  ggplot(aes(x = ai_exposure, y = median_starting_salary)) +
-  geom_point(alpha = 0.8, color = "lightblue") +
-  theme_few() +
-  labs(x = "AI Exposure General", y = "Median Starting Salary") +
-  ggtitle("AI Exposure and Median Salaries by Broad Major Categories")
-
-ggplotly(p)
-```
-
-
-Row {data-width=7}
------------------------------------------------------------------------
-
-``` {r interactive_plot, fig.height = 7.5, fig.width = 14}
-interactive <- ggplotly(p) %>%
-  layout(updatemenus = list(
-    list(type = "dropdown", x = 0.1, y = 1.5,
-    buttons = list(list(method = "update", args = list(
-        list(x = list(ai_salary_majors_clean$ai_exposure),
-             y = list(ai_salary_majors_clean$median_starting_salary)),
-        list(xaxis = list(title = "AI Exposure General"),
-             yaxis = list(title = "Median Starting Salary"))),
-        label = "AI Exposure & Starting Salary"),
-        list(method = "update", args = list(
-      list(x = list(ai_salary_majors_clean$ai_exposure),
-           y = list(ai_salary_majors_clean$median_salary_4yr)),
-      list(xaxis = list(title = "AI Exposure General"),
-           yaxis = list(title = "Median 4 Year Salary"))), 
-      label = "AI Exposure & 4 Year Salary"),
-      list(method = "update", args = list(
-        list(x = list(ai_salary_majors_clean$ai_exposure_image),
-             y = list(ai_salary_majors_clean$median_starting_salary)),
-        list(xaxis = list(title = "AI Exposure Image"),
-             yaxis = list(title = "Median Starting Salary"))),
-        label = "AI Image & Starting Salary"),
-      list(method = "update", args = list(
-        list(x = list(ai_salary_majors_clean$ai_exposure_image),
-             y = list(ai_salary_majors_clean$median_salary_4yr)),
-        list(xaxis = list(title = "AI Exposure Image"),
-             yaxis = list(title = "Median 4 Year Salary"))),
-        label = "AI Image & 4 Year Salary"),
-      list(method = "update", args = list(
-        list(x = list(ai_salary_majors_clean$ai_exposure_language),
-             y = list(ai_salary_majors_clean$median_starting_salary)),
-        list(xaxis = list(title = "AI Language"),
-             yaxis = list(title = "Median Starting Salary"))),
-        label = "AI Language & Starting Salary"),
-      list(method = "update", args = list(
-        list(x = list(ai_salary_majors_clean$ai_exposure_language),
-             y = list(ai_salary_majors_clean$median_salary_4yr)),
-        list(xaxis = list(title = "AI Language"),
-             yaxis = list(title = "Median 4 Year Salary"))),
-        label = "AI Language & 4 Year Salary")))))
-interactive
-```
-
 
 Data 
 =======================================================================
