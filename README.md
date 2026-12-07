@@ -5,5 +5,5 @@ ERHS 535 - R Programming for Researchers
 Data from `https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-10-20/readme.md`
 
 Dashboard Authors: 
-Emma Goetzinger, Madeline D'Arcy, Jackson Ballard, and Claire Anderson
+Emma Goetzinger, Madeleine D'Arcy, Jackson Ballard, and Claire Anderson
 
