@@ -24,7 +24,7 @@ ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data
 major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
 
-Madeline's Graphs
+Madeleine's Graphs
 =======================================================================
 
 Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
@@ -34,7 +34,7 @@ Row {.tabset}
 
 ### Facet plots
 
-```{r, fig.width = 8}
+```{r, fig.width = 9}
 ai_salary_majors_clean <- ai_salary_majors %>%
   mutate(broad_major_category = case_when(broad_field_short %in% 
                                             c("Computer Science", "Engineering", "Engineering Tech", "Mathematics & Statistics", "Physical Sciences", "Science Tech", "Architecture") ~ "STEM",
