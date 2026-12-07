@@ -99,6 +99,5 @@ ai_salaries %>%
 ```
   
 Things to fix:
-Fix colors breaking
-Fix hovered label to show the new updated variable value
-Rename the broad_major_category above the color legend
+Fix width
+Fix the plotly points so that it has a cleaner var name and format $ and commas on salary.
