@@ -211,7 +211,7 @@ exposure_major_plot <- ggplot(ai_exposure_by_major,
   coord_flip() +
   scale_fill_brewer(palette = "Dark2") +
   labs(x = NULL, y = "AI Exposure (standardized)",
-       title = "Which majors experience the most AI exposure?") +
+       title = "Which majors are most suseptible to AI?") +
   theme_bw() +
   theme(legend.position = "none")
 # adding to plotly --------------------------------------------------------
