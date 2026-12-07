@@ -1,29 +1,38 @@
 ---
-title: "Dashboard"
+title: "ERHS 535 AI Ability and Job Overlap"
+runtime: shiny 
+
 output: 
   flexdashboard::flex_dashboard:
-    orientation: columns
+    orientation: rows
     vertical_layout: fill
+    source_code: embed
+
+
 ---
 
-```{r setup, include=FALSE}
-library(flexdashboard)
+```{r global, include=FALSE}
+# load data in 'global' chunk so it can be shared by all users of the dashboard
+#library(flexdashboard) unsure if we need to call this -CIA 
 library(tidyverse)
 library(RColorBrewer) # Madeline's figures 
-ai_salary_majors <- read_csv("data/ai_salary_majors.csv")
-major_occupations <- read_csv("data/ai_salary_majors.csv") 
+library(DT)
+library(plotly) # Jackson's figure
+library(ggthemes) # Jackson's figure
+library(purrr) #Madeleine's figure
+ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data 
+major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
 
-Madeline_graphs
+Madeline's Graphs
 =======================================================================
 
-Row
+Testing how text will appear in the dashboard. blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah  blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
+
+Row {.tabset}
 -----------------------------------------------------------------------
 
-Column {data-width=650}
------------------------------------------------------------------------
-
-### Chart A
+### Scatter plot 
 
 ```{r}
 ai_salary_majors_clean <- ai_salary_majors %>%
@@ -37,33 +46,74 @@ ai_salary_majors_clean <- ai_salary_majors %>%
                                           broad_field_short %in% c("Interdisciplinary") ~ "Interdisciplinary",
                                           broad_field_short %in% c("Homeland Security", "Foreign Languages", "Military Tech", "Legal") ~"Government and Legal")) 
 
-ggplot(ai_salary_majors_clean, aes(x = median_starting_salary, y = ai_exposure))+
-  geom_point(aes(color = broad_major_category), alpha = 0.6, size = 2)+
-  geom_smooth(method = "lm", color = "black", se = TRUE, linewidth = 0.8)+
-  scale_x_continuous(labels = scales::dollar)+
-  ggtitle("AI exposure felt by major categories versus starting salary")+
-  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", color = "Major Category")+
-  scale_color_brewer(palette = "Dark2")+
-  theme_bw()
+#make totals for plot -----------------------------------------------------
+total_grad <- ai_salary_majors_clean %>%
+  group_by(broad_major_category) %>%
+  summarize(total = sum(n_graduates, na.rm = TRUE))
+
+#make labels for plot ---------------------------------------------------
+plot_total <- setNames(
+  paste0(stringr::str_wrap(total_grad$broad_major_category, 15), "\n(",
+         scales::comma(total_grad$total), " grads)"),
+  total_grad$broad_major_category)
+
+#reordering before adding to ggplot (too many things in ggplot code lol)-----
+facet_plot <- ai_salary_majors_clean %>%
+  mutate(broad_major_category = fct_reorder(broad_major_category, ai_exposure))
+
+#plotting all this:--------------------------------------------------------
+
+ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
+  geom_point(aes(color = broad_major_category), alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, color = "slategray") +
+  facet_wrap(~ broad_major_category, nrow = 2, 
+             labeller = labeller(broad_major_category = plot_total)) +
+  scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
+                     breaks = c(25000, 50000, 75000, 100000)) +
+  scale_y_continuous(breaks = c(-1, 0,1))+
+  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", 
+       color = "Major Category")+
+  theme_bw()+
+  theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
+  ggtitle("Differences in AI Exposure and Starting Salaries in Major Groups")
+
 ```
 
-Column {data-width=350}
------------------------------------------------------------------------
 
-### Chart B
+### Box Plot
 
 ```{r}
-ggplot(ai_salary_majors_clean, aes(x = reorder(broad_major_category, ai_exposure, median), 
-                                   y = ai_exposure, fill = broad_major_category))+
-  geom_boxplot(alpha = 0.7, show.legend = FALSE)+
-  coord_flip()+
-  scale_fill_brewer(palette = "Dark2")+
-  labs(x = NULL, y = "AI Exposure (standardized)")+
-  ggtitle("Which Majors experience the most AI exposure?")+
-  theme_bw()
+# additional set-up for plotly ---------------------------------------------
+
+ai_exposure_by_major <- ai_salary_majors_clean %>%
+  mutate(major_cat = fct_reorder(broad_major_category, ai_exposure, median)) %>%
+  group_by(major_cat) %>%
+  mutate(q1 = quantile(ai_exposure, .25),
+         q3 = quantile(ai_exposure, .75),
+         is_outlier = ai_exposure < q1 - 1.5 * (q3 - q1) | ai_exposure > q3 + 1.5 * (q3 - q1)
+  ) %>%
+  ungroup()
+# making ggplot for plotly ------------------------------------------------
+exposure_major_plot <- ggplot(ai_exposure_by_major,
+                              aes(x = major_cat, y = ai_exposure, fill = major_cat)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
+  geom_point(data = filter(ai_exposure_by_major, is_outlier),
+             aes(text = paste0("<b>", broad_field_short, "</b>",
+                               "<br>AI exposure: ", round(ai_exposure, 2),
+                               "<br>Starting salary: ", scales::dollar(median_starting_salary),
+                               "<br>Salary after 4 yrs: ", scales::dollar(median_salary_4yr))),
+             color = "grey30", alpha = 0.7, size = 1.5) +
+  coord_flip() +
+  scale_fill_brewer(palette = "Dark2") +
+  labs(x = NULL, y = "AI Exposure (standardized)",
+       title = "Which majors experience the most AI exposure?") +
+  theme_bw() +
+  theme(legend.position = "none")
+# adding to plotly --------------------------------------------------------
+ggplotly(exposure_major_plot, tooltip = "text")
 ```
 
-### Chart C
+### Individual Majors
 
 ```{r}
 ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
@@ -81,14 +131,12 @@ ggplot(ai_salary_majors_clean, aes(median_starting_salary, ai_exposure)) +
 
 ```
 
-emma_graphs
+Emma's Graphs
 =======================================================================
 
-Row
------------------------------------------------------------------------
 
-Column {data-width=650}
------------------------------------------------------------------------
+*** 
+Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
 
 ### Chart A
 
@@ -116,5 +164,91 @@ ggplot(field_summary, aes(y = broad_field_short)) +
   labs(x = "Median salary", y = NULL,
        title = "Pay growth by field, shaded by AI exposure") +
   theme_minimal()
+```
+
+Jackson's Graph
+=======================================================================
+
+Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
+
+``` {r base plot}
+library(tidyverse)
+library(plotly)
+library(ggthemes)
+library(stringr)
+p <- ai_salary_majors_clean %>%
+  ggplot(aes(x = ai_exposure, y = median_starting_salary)) +
+  geom_point(alpha = 0.8, color = "lightblue") +
+  theme_few() +
+  labs(x = "AI Exposure General", y = "Median Starting Salary") +
+  ggtitle("AI Exposure and Median Salaries by Broad Major Categories")
+
+ggplotly(p)
+```
+
+
+Row {data-width=7}
+-----------------------------------------------------------------------
+
+``` {r test}
+interactive <- ggplotly(p) %>%
+  layout(updatemenus = list(
+    list(type = "dropdown", x = 0.1, y = 1.5,
+    buttons = list(list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Exposure General"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Exposure & Starting Salary"),
+        list(method = "update", args = list(
+      list(x = list(ai_salary_majors_clean$ai_exposure),
+           y = list(ai_salary_majors_clean$median_salary_4yr)),
+      list(xaxis = list(title = "AI Exposure General"),
+           yaxis = list(title = "Median 4 Year Salary"))), 
+      label = "AI Exposure & 4 Year Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_image),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Exposure Image"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Image & Starting Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_image),
+             y = list(ai_salary_majors_clean$median_salary_4yr)),
+        list(xaxis = list(title = "AI Exposure Image"),
+             yaxis = list(title = "Median 4 Year Salary"))),
+        label = "AI Image & 4 Year Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_language),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Language"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Language & Starting Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_language),
+             y = list(ai_salary_majors_clean$median_salary_4yr)),
+        list(xaxis = list(title = "AI Language"),
+             yaxis = list(title = "Median 4 Year Salary"))),
+        label = "AI Language & 4 Year Salary")))))
+interactive
+```
+
+
+Data 
+=======================================================================
+Todo: 
+- Hide CIP4 column from rendered table
+- Rename columns for people viewing
+
+```{r datatable}
+datatable(ai_salary_majors_clean, class = 'cell-border stripe', 
+          filter = 'top', options = list(pageLength = 25, autoWidth = TRUE), 
+          caption = htmltools::tags$caption(
+          style = 'caption-side: top;text-align: left;',
+          'Table 1: ', htmltools::em('This is a simple caption for the table.')
+          )) |>
+  formatCurrency(c("median_starting_salary", "median_salary_4yr"),
+                 currency = "$",
+                 digits = 0)
 ```
 

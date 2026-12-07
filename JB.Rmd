@@ -3,3 +3,101 @@ title: "JB"
 output: html_document
 ---
 
+```{r, message=FALSE}
+source("Setup.R")
+```
+
+Idea for interactive plot ---
+Interactive plot with dropdown menus to change the x-axis and change the y-axis. 
+X-axis options are ai_exposure, ai_exposure_language, ai_exposure_image.
+Y-axis options are median_starting_salary, median_salary_4yr.
+Make the base plot visually appealing and properly labeled, have the dropdown menus change the labels for the axes as well. 
+
+
+``` {r madeleine_code}
+ai_salary_majors_clean <- ai_salary_majors %>%
+  mutate(broad_major_category = case_when(broad_field_short %in% 
+                                            c("Computer Science", "Engineering", "Engineering Tech", "Mathematics & Statistics", "Physical Sciences", "Science Tech", "Architecture") ~ "STEM",
+                                          broad_field_short %in% c("Transportation","Construction Trades", "Mechanic & Repair Tech", "Precision Production")~ "Trades",
+                                          broad_field_short %in% c("Biological Sciences", "Health Professions", "Family & Consumer Sci", "Psychology", "Social Sciences") ~ "Health and Life Sciences",
+                                          broad_field_short %in% c("Business", "Communication", "Communications Tech", "Public Administration") ~ "Business and Policy",
+                                          broad_field_short %in% c("Natural Resources", "Parks & Recreation", "Natural Resources", "Agriculture") ~ "Nature",
+                                          broad_field_short %in% c("English", "Theology & Religion", "Area & Ethnic Studies", "Philosophy & Religion", "Education", "Visual & Performing Arts", "History", "Culinary & Personal Svc", "Library Science") ~ "Arts and Humanities",
+                                          broad_field_short %in% c("Interdisciplinary") ~ "Interdisciplinary",
+                                          broad_field_short %in% c("Homeland Security", "Foreign Languages", "Military Tech", "Legal") ~"Government and Legal")) 
+```
+
+``` {r base plot}
+library(tidyverse)
+library(plotly)
+library(ggthemes)
+library(stringr)
+p <- ai_salary_majors_clean %>%
+  ggplot(aes(x = ai_exposure, y = median_starting_salary)) +
+  geom_point(alpha = 0.8, color = "lightblue") +
+  theme_few() +
+  labs(x = "AI Exposure General", y = "Median Starting Salary") +
+  ggtitle("AI Exposure and Median Salaries by Broad Major Categories")
+
+ggplotly(p)
+```
+
+
+``` {r interactive_plot}
+interactive <- ggplotly(p) %>%
+  layout(updatemenus = list(
+    list(type = "dropdown", x = 0.1, y = 1.5,
+    buttons = list(list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Exposure General"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Exposure & Starting Salary"),
+        list(method = "update", args = list(
+      list(x = list(ai_salary_majors_clean$ai_exposure),
+           y = list(ai_salary_majors_clean$median_salary_4yr)),
+      list(xaxis = list(title = "AI Exposure General"),
+           yaxis = list(title = "Median 4 Year Salary"))), 
+      label = "AI Exposure & 4 Year Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_image),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Exposure Image"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Image & Starting Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_image),
+             y = list(ai_salary_majors_clean$median_salary_4yr)),
+        list(xaxis = list(title = "AI Exposure Image"),
+             yaxis = list(title = "Median 4 Year Salary"))),
+        label = "AI Image & 4 Year Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_language),
+             y = list(ai_salary_majors_clean$median_starting_salary)),
+        list(xaxis = list(title = "AI Language"),
+             yaxis = list(title = "Median Starting Salary"))),
+        label = "AI Language & Starting Salary"),
+      list(method = "update", args = list(
+        list(x = list(ai_salary_majors_clean$ai_exposure_language),
+             y = list(ai_salary_majors_clean$median_salary_4yr)),
+        list(xaxis = list(title = "AI Language"),
+             yaxis = list(title = "Median 4 Year Salary"))),
+        label = "AI Language & 4 Year Salary")))))
+```
+
+
+``` {r plot_2}
+ai_salaries <- ai_salary_majors_clean %>%
+  mutate(salary_growth = median_salary_4yr - median_starting_salary)
+
+ai_salaries %>%
+  ggplot(aes(x = ai_exposure, y = salary_growth)) +
+  geom_point() +
+  theme_few() +
+  geom_smooth(method = "lm") +
+  facet_wrap(~ broad_major_category, nrow = 3)
+```
+  
+Things to fix:
+Fix width
+Fix the plotly points so that it has a cleaner var name and format $ and commas on salary.
