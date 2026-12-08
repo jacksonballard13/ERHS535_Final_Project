@@ -255,18 +255,8 @@ Todo:
 - Hide CIP4 column from rendered table
 - Rename columns for people viewing
 
-```{r datatable}
-datatable(ai_salary_majors_clean, class = 'cell-border stripe', 
-          filter = 'top', options = list(pageLength = 25, autoWidth = TRUE), 
-          caption = htmltools::tags$caption(
-          style = 'caption-side: top;text-align: left;',
-          'Table 1: ', htmltools::em('This is a simple caption for the table.')
-          )) |>
-  formatCurrency(c("median_starting_salary", "median_salary_4yr"),
-                 currency = "$",
-                 digits = 0)
-```
-```{r} 
+
+```{r datatable} 
 library(DT)
 datatable(ai_salary_majors, class = 'cell-border stripe', 
           filter = 'top', options = list(pageLength = 25, autoWidth = TRUE),
