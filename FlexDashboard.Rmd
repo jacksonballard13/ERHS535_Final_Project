@@ -142,7 +142,7 @@ Madeleine's + Emma's Graphs
 =======================================================================
 
 
-Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information.  
+Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information. In the dumbbell plot (connected dot plot), explore the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, which indicates how much pay grows in each field and whether growth may be related to AI exposure.  
 
 Column
 -----------------------------------------------------------------------
