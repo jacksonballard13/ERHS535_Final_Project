@@ -271,26 +271,25 @@ library(DT)
 datatable(ai_salary_majors, class = 'cell-border stripe', 
           filter = 'top', options = list(pageLength = 25, autoWidth = TRUE),
           colnames = c(
-            "CIP Code"                  = "cip4",
-            "Field of Study"            = "field_of_study",
-            "Broad Field"               = "broad_field",
-            "Broad Field (Short)"       = "broad_field_short",
-            "Median Starting Salary"    = "median_starting_salary",
-            "Median Salary (4 Years)"   = "median_salary_4yr",
-            "AI Exposure"               = "ai_exposure",
-            "AI Exposure Percentile"    = "ai_exposure_percentile",
-            "AI Exposure (Language)"    = "ai_exposure_language",
-            "AI Exposure (Image)"       = "ai_exposure_image",
-            "Occupations"               = "n_occupations",
-            "Institutions"              = "n_institutions",
-            "Graduates"                 = "n_graduates"
+            "CIP Code"                = "cip4",
+            "Field of Study"          = "field_of_study",
+            "Broad Field"             = "broad_field",
+            "Broad Field (Short)"     = "broad_field_short",
+            "Median Starting Salary"  = "median_starting_salary",
+            "Median Salary (4 Years)" = "median_salary_4yr",
+            "AI Exposure"             = "ai_exposure",
+            "AI Exposure Percentile"  = "ai_exposure_percentile",
+            "AI Exposure (Language)"  = "ai_exposure_language",
+            "AI Exposure (Image)"     = "ai_exposure_image",
+            "Occupations"             = "n_occupations",
+            "Institutions"            = "n_institutions",
+            "Graduates"               = "n_graduates"
           ),
           caption = htmltools::tags$caption(
             style = 'caption-side: top;text-align: left;',
             'Table 1: ', htmltools::em('This is a simple caption for the table.')
           )) |>
   formatCurrency(c("Median Starting Salary", "Median Salary (4 Years)"),
-                 currency = "$",
-                 digits = 0)
+                 currency = "$", digits = 0)
 ```
 
