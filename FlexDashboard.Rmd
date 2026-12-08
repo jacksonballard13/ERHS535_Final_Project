@@ -267,7 +267,6 @@ datatable(ai_salary_majors_clean, class = 'cell-border stripe',
                  digits = 0)
 ```
 ```{r} 
-install.packages("DT")
 library(DT)
 datatable(ai_salary_majors, class = 'cell-border stripe', 
           filter = 'top', options = list(pageLength = 25, autoWidth = TRUE),
@@ -284,8 +283,7 @@ datatable(ai_salary_majors, class = 'cell-border stripe',
             "AI Exposure (Image)"       = "ai_exposure_image",
             "Occupations"               = "n_occupations",
             "Institutions"              = "n_institutions",
-            "Graduates"                 = "n_graduates",
-            "Broad Major Group"         = "broad_major_group"
+            "Graduates"                 = "n_graduates"
           ),
           caption = htmltools::tags$caption(
             style = 'caption-side: top;text-align: left;',
