@@ -258,7 +258,7 @@ Todo:
 
 ```{r datatable} 
 library(DT)
-datatable(ai_salary_majors, class = 'cell-border stripe', 
+datatable(ai_salary_majors_clean, class = 'cell-border stripe', 
           filter = 'top', options = list(pageLength = 25, autoWidth = TRUE),
           colnames = c(
             "CIP Code"                = "cip4",
@@ -273,7 +273,8 @@ datatable(ai_salary_majors, class = 'cell-border stripe',
             "AI Exposure (Image)"     = "ai_exposure_image",
             "Occupations"             = "n_occupations",
             "Institutions"            = "n_institutions",
-            "Graduates"               = "n_graduates"
+            "Graduates"               = "n_graduates" , 
+            "Broad Major" = "broad_major_category"
           ),
           caption = htmltools::tags$caption(
             style = 'caption-side: top;text-align: left;',
