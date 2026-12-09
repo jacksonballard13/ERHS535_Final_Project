@@ -252,7 +252,7 @@ ggplotly(exposure_major_plot, tooltip = "text")
 
 # Pay growth
 
- In the dumbbell plot (connected dot plot), explore the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, which indicates how much pay grows in each field and whether growth may be related to AI exposure.
+ The dumbbell plot (connected dot plot) explores the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, offering an indication of how much pay grows in each field and whether growth may be related to AI exposure.
  
 ## Column
 
