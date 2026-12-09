@@ -20,12 +20,18 @@ U.S. Department of Education. (n.d.). College Scorecard data [Data set]. Retriev
 
 **Getting Started:**
 
-If you are trying to the flexdashboard yourself. Make sure to:
+If you are planning to use the flexdashboard, follow these steps below:
 
-- Create a data folder in the directory named 'data' and copy the CSVs into the folder from the TidyTuesday dataset.
+- Clone the directory.
+
+- Create a data folder in the directory named 'data' and copy the CSVs listed below into the folder. You can find these in the TidyTuesday dataset [here](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-20).
 
   - ai_salary_majors.csv
 
   - major_occupations.csv
 
-- Press 'Run document' in the top bar of FlexDashboard.Rmd document (install any dependent packages that are not already installed if needed).
+- Open the FlexDashboard.Rmd document.
+
+  - If needed, install any dependent packages.
+
+- Press 'Run document' in the top bar of the FlexDashboard.Rmd file.
