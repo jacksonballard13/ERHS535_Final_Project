@@ -10,12 +10,6 @@ output:
 
 ---
 
-<style>
-.facet-plot img {
-  width: 100% !important;
-  height: auto !important;
-}
-</style>
 
 ```{r global, include=FALSE}
 # load data in 'global' chunk so it can be shared by all users of the dashboard
@@ -86,7 +80,7 @@ p <- ai_salary_majors_clean %>%
 ggplotly(p)
 ```
 
-column {}
+column 
 -----------------------------------------------------------------------
 
 ``` {r interactive_plot}
@@ -147,12 +141,12 @@ Madeleine's + Emma's Graphs
 
 Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information. In the dumbbell plot (connected dot plot), explore the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, which indicates how much pay grows in each field and whether growth may be related to AI exposure.  
 
-Column
+Column {data-width=800}
 -----------------------------------------------------------------------
 
-### Facet plots {.facet-plot}
+### Facet plots
 
-```{r facet_plot, fig.width=11, fig.height=5, fig.retina=1, out.width="100%"}
+```{r facet_plot}
 
 #make totals for plot -----------------------------------------------------
 total_grad <- ai_salary_majors_clean %>%
@@ -161,8 +155,8 @@ total_grad <- ai_salary_majors_clean %>%
 
 #make labels for plot ---------------------------------------------------
 plot_total <- setNames(
-  paste0(stringr::str_wrap(total_grad$broad_major_category, 15), "\n(",
-         scales::comma(total_grad$total), " grads)"),
+  paste0(stringr::str_wrap(total_grad$broad_major_category, 12), "\n(",
+         scales::comma(total_grad$total), ")"),
   total_grad$broad_major_category)
 
 #reordering before adding to ggplot (too many things in ggplot code lol)-----
@@ -171,19 +165,37 @@ facet_plot <- ai_salary_majors_clean %>%
 
 #plotting all this:--------------------------------------------------------
 
-ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
+mad_facet <- ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
   geom_point(aes(color = broad_major_category), alpha = 0.7) +
-  geom_smooth(method = "lm", se = TRUE, color = "slategray") +
+  geom_smooth(method = "lm", color = "slategray", fill = "slategray", 
+              alpha = 0.15, linewidth = 0.5) +
   facet_wrap(~ broad_major_category, nrow = 1, 
              labeller = labeller(broad_major_category = plot_total)) +
   scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
                      breaks = c(25000, 50000, 75000, 100000)) +
   scale_y_continuous(breaks = c(-1, 0,1))+
-  labs(x = "Median Starting Salary", y = "AI exposure (standardized)", 
-       color = "Major Category")+
+  labs(x = NULL, y = "AI exposure (standardized)", color = "Major Category")+
   theme_bw()+
-  theme(legend.position = "none", panel.spacing = unit(0.3, "lines"))+
-  ggtitle("Differences in AI Exposure and Starting Salaries in Major Groups")
+  theme(legend.position = "none", 
+        panel.spacing = unit(0.3, "lines"),  
+        axis.text.x = element_text(angle = 35, hjust = 1, size = 8),
+        strip.text = element_text(margin = margin(20, 0, 20, 0)))
+ 
+ggplotly(mad_facet) |>
+   add_annotations(
+    text = "Median Starting Salary",
+    x = 0.5, xref = "paper", xanchor = "center",
+    y = 0,   yref = "paper", yanchor = "top",
+    yshift = -55,                       
+    showarrow = FALSE, font = list(size = 13)) |>
+  layout(title = list(
+    text = "Differences in AI Exposure and Starting Salaries in Major Groups", 
+    x = 0.01, xanchor = "left", y = 0.98, yanchor = "top", 
+    font = list(size = 15)), 
+    margin = list(t = 130, b = 100), 
+    autosize = TRUE) |> 
+  config(displayModeBar = FALSE) 
+  
 ```
 
 
