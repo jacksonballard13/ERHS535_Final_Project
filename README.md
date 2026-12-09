@@ -1,5 +1,3 @@
-
-
 **College Majors and AI: Who is Doing My Job FlexDashboard**
 
 ERHS 535 - R Programming for Researchers
