@@ -177,8 +177,10 @@ short_names <- c(
   "Arts and Humanities"      = "Arts/Humanities",
   "Government and Legal"     = "Gov't/Legal")
 plot_total <- setNames(
-  paste0(stringr::str_wrap(total_grad$broad_major_category, 12), "\n(",
-         scales::comma(total_grad$total), ")"),
+  paste0(coalesce(unname(
+    short_names[as.character(total_grad$broad_major_category)]),
+    as.character(total_grad$broad_major_category)),
+    "\n(", scales::comma(total_grad$total), ")"),
   total_grad$broad_major_category)
 
 #reordering before adding to ggplot (too many things in ggplot code lol)-----
