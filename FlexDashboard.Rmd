@@ -170,6 +170,11 @@ total_grad <- ai_salary_majors_clean %>%
   summarize(total = sum(n_graduates, na.rm = TRUE))
 
 #make labels for plot ---------------------------------------------------
+short_names <- c(
+  "Health and Life Sciences" = "Health/Life Sci.",
+  "Business and Policy"      = "Business/Policy",
+  "Arts and Humanities"      = "Arts/Humanities",
+  "Government and Legal"     = "Gov't/Legal")
 plot_total <- setNames(
   paste0(stringr::str_wrap(total_grad$broad_major_category, 12), "\n(",
          scales::comma(total_grad$total), ")"),
@@ -194,8 +199,8 @@ mad_facet <- ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
   theme_bw()+
   theme(legend.position = "none", 
         panel.spacing = unit(0.3, "lines"),  
-        axis.text.x = element_text(angle = 35, hjust = 1, size = 8),
-        strip.text = element_text(margin = margin(20, 0, 20, 0)))
+        axis.text.x = element_text(angle = 35, hjust = 1, size = 7),
+        strip.text = element_text(size = 7, margin = margin(4, 0, 4, 0)))
  
 ggplotly(mad_facet) |>
    add_annotations(
@@ -203,9 +208,9 @@ ggplotly(mad_facet) |>
     x = 0.5, xref = "paper", xanchor = "center",
     y = 0,   yref = "paper", yanchor = "top",
     yshift = -55,                       
-    showarrow = FALSE, font = list(size = 13)) |>
+    showarrow = FALSE, font = list(size = 12)) |>
   layout(
-    margin = list(t = 130, b = 100), 
+    margin = list(l = 60, r = 20, t = 45, b = 70), 
     autosize = TRUE) |> 
   config(displayModeBar = FALSE) 
   
