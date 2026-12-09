@@ -262,10 +262,10 @@ ggplot(field_summary, aes(y = broad_field_short)) +
   theme_minimal()
 ```
 
-Data 
+All Data 
 =======================================================================
 
-
+This table has all the data used to make the graphs in the other tabs. If you would like to view the data is this way, you can utilize built in tools like the sorting function (grey arrows next to the field names) or the search tool (built in below the field names). With these options you can easily navigate through and filter the data. Thanks and have fun!
 
 ```{r datatable} 
 library(DT)
