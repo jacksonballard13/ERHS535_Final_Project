@@ -8,15 +8,21 @@ output:
     vertical_layout: fill
     source_code: embed
 
-
 ---
+
+<style>
+.facet-plot img {
+  width: 100% !important;
+  height: auto !important;
+}
+</style>
 
 ```{r global, include=FALSE}
 # load data in 'global' chunk so it can be shared by all users of the dashboard
-#library(flexdashboard) unsure if we need to call this -CIA 
+library(flexdashboard)
 library(tidyverse)
 library(RColorBrewer) # Madeline's figures 
-library(DT)
+library(DT) # Data table
 library(plotly) # Jackson's figure
 library(ggthemes) # Jackson's figure
 library(purrr) # Madeleine's figure
@@ -70,10 +76,6 @@ hover_6 <- paste(
 ```
 
 ``` {r base plot, include = FALSE}
-library(tidyverse)
-library(plotly)
-library(ggthemes)
-library(stringr)
 p <- ai_salary_majors_clean %>%
   ggplot(aes(x = ai_exposure, y = median_starting_salary, text = hover_1)) +
   geom_point(alpha = 0.8, color = "lightblue") +
@@ -84,10 +86,10 @@ p <- ai_salary_majors_clean %>%
 ggplotly(p)
 ```
 
-Row
+column {}
 -----------------------------------------------------------------------
 
-``` {r interactive_plot, fig.height = 7.5, fig.width = 13}
+``` {r interactive_plot}
 interactive <- ggplotly(p, tooltip = "text") %>%
   layout(updatemenus = list(
     list(type = "dropdown", x = 0.1, y = 1.5,
@@ -132,7 +134,8 @@ interactive <- ggplotly(p, tooltip = "text") %>%
              text = list(hover_6)),
         list(xaxis = list(title = "AI Language"),
              yaxis = list(title = "Median 4 Year Salary"))),
-        label = "AI Language & 4 Year Salary")))))
+        label = "AI Language & 4 Year Salary")))), 
+    margin = list(l = 80, r = 80, t = 80, b = 80))
 interactive
 ```
 
@@ -147,9 +150,9 @@ Explore trends in AI exposure and salary changes across major groups! All majors
 Column
 -----------------------------------------------------------------------
 
-### Facet plots 
+### Facet plots {.facet-plot}
 
-```{r, fig.width = 9}
+```{r facet_plot, fig.width=11, fig.height=5, fig.retina=1, out.width="100%"}
 
 #make totals for plot -----------------------------------------------------
 total_grad <- ai_salary_majors_clean %>%
@@ -171,7 +174,7 @@ facet_plot <- ai_salary_majors_clean %>%
 ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
   geom_point(aes(color = broad_major_category), alpha = 0.7) +
   geom_smooth(method = "lm", se = TRUE, color = "slategray") +
-  facet_wrap(~ broad_major_category, nrow = 2, 
+  facet_wrap(~ broad_major_category, nrow = 1, 
              labeller = labeller(broad_major_category = plot_total)) +
   scale_x_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K"), 
                      breaks = c(25000, 50000, 75000, 100000)) +
@@ -179,9 +182,8 @@ ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
   labs(x = "Median Starting Salary", y = "AI exposure (standardized)", 
        color = "Major Category")+
   theme_bw()+
-  theme(legend.position = "none", panel.spacing = unit(1, "lines"))+
+  theme(legend.position = "none", panel.spacing = unit(0.3, "lines"))+
   ggtitle("Differences in AI Exposure and Starting Salaries in Major Groups")
-
 ```
 
 
@@ -282,5 +284,6 @@ datatable(ai_salary_majors_clean, class = 'cell-border stripe',
           )) |>
   formatCurrency(c("Median Starting Salary", "Median Salary (4 Years)"),
                  currency = "$", digits = 0)
+  
 ```
 
