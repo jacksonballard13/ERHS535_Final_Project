@@ -74,20 +74,23 @@ p <- ai_salary_majors_clean %>%
   ggplot(aes(x = ai_exposure, y = median_starting_salary, text = hover_1)) +
   geom_point(alpha = 0.8, color = "lightblue") +
   theme_few() +
-  labs(x = "AI Exposure General", y = "Median Starting Salary") +
-  ggtitle("AI Exposure and Median Salaries by Broad Major Categories")
+  labs(x = "AI Exposure General", y = "Median Starting Salary") 
 
 ggplotly(p)
 ```
 
-column 
------------------------------------------------------------------------
 
 ``` {r interactive_plot}
 interactive <- ggplotly(p, tooltip = "text") %>%
-  layout(updatemenus = list(
-    list(type = "dropdown", x = 0.1, y = 1.5,
-    buttons = list(list(method = "update", args = list(
+  layout(title = list(
+    text = "AI Exposure and Median Salaries by Broad Major Categories", 
+    x = 0.01, xanchor = "left", y = 0.98, yanchor = "top",
+    font = list(size = 15)),
+    updatemenus = list(
+    list(type = "dropdown", 
+         x = 0.1, xanchor = "right",
+         y = 1.02, yanchor = "bottom",
+         buttons = list(list(method = "update", args = list(
         list(x = list(ai_salary_majors_clean$ai_exposure),
              y = list(ai_salary_majors_clean$median_starting_salary),
              text = list(hover_1)),
@@ -129,7 +132,8 @@ interactive <- ggplotly(p, tooltip = "text") %>%
         list(xaxis = list(title = "AI Language"),
              yaxis = list(title = "Median 4 Year Salary"))),
         label = "AI Language & 4 Year Salary")))), 
-    margin = list(l = 80, r = 80, t = 80, b = 80))
+    margin = list(l = 80, r = 80, t = 80, b = 80), 
+    autosize = TRUE)
 interactive
 ```
 
@@ -144,7 +148,7 @@ Explore trends in AI exposure and salary changes across major groups! All majors
 Column {data-width=800}
 -----------------------------------------------------------------------
 
-### Facet plots
+### Differences in AI Exposure and Starting Salaries in Major Groups
 
 ```{r facet_plot}
 
@@ -188,10 +192,7 @@ ggplotly(mad_facet) |>
     y = 0,   yref = "paper", yanchor = "top",
     yshift = -55,                       
     showarrow = FALSE, font = list(size = 13)) |>
-  layout(title = list(
-    text = "Differences in AI Exposure and Starting Salaries in Major Groups", 
-    x = 0.01, xanchor = "left", y = 0.98, yanchor = "top", 
-    font = list(size = 15)), 
+  layout(
     margin = list(t = 130, b = 100), 
     autosize = TRUE) |> 
   config(displayModeBar = FALSE) 
@@ -199,7 +200,7 @@ ggplotly(mad_facet) |>
 ```
 
 
-### Box Plot
+###  Which majors are most suseptible to AI?
 
 ```{r}
 # additional set-up for plotly ---------------------------------------------
@@ -224,8 +225,7 @@ exposure_major_plot <- ggplot(ai_exposure_by_major,
              color = "grey30", alpha = 0.7, size = 1.5) +
   coord_flip() +
   scale_fill_brewer(palette = "Dark2") +
-  labs(x = NULL, y = "AI Exposure (standardized)",
-       title = "Which majors are most suseptible to AI?") +
+  labs(x = NULL, y = "AI Exposure (standardized)") +
   theme_bw() +
   theme(legend.position = "none")
 # adding to plotly --------------------------------------------------------
@@ -235,7 +235,7 @@ ggplotly(exposure_major_plot, tooltip = "text")
 Column
 -----------------------------------------------------------------------
 
-### Chart A
+### Pay growth by field, shaded by AI exposure
 
 ```{r}
 field_summary <- ai_salary_majors |>
@@ -258,8 +258,7 @@ ggplot(field_summary, aes(y = broad_field_short)) +
   scale_fill_manual(values = c("1 year out" = "white", "4 years out" = "black"),
                     name = NULL) +
   scale_x_continuous(labels = scales::dollar) +
-  labs(x = "Median salary", y = NULL,
-       title = "Pay growth by field, shaded by AI exposure") +
+  labs(x = "Median salary", y = NULL) +
   theme_minimal()
 ```
 
