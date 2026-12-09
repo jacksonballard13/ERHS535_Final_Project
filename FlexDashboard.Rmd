@@ -43,31 +43,38 @@ ai_salary_majors_clean <- ai_salary_majors %>%
 AI Exposure by Major Category
 =======================================================================
 
-Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
-``` {r hover_setup}
+This page allows you to explore the relationship between majors' exposure to artificial intelligence and their median salaries. The dropdown menu allows the plot to update the x and y-axes so that you can view three different types of AI exposures (general, language, and image). It also allows you to view the relationship with median starting salary and median salary after four years. It is a plotly, so you can hover over each data point and see three fields of information. You can see the exact value for the AI exposure, the exact salary, and the category that the major falls into. 
+
+``` {r hover_setup, message = FALSE}
 library(scales)
 hover_1 <- paste(
   "AI Exposure:", ai_salary_majors_clean$ai_exposure,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
   "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
 
 hover_2 <- paste(
   "AI Exposure:", ai_salary_majors_clean$ai_exposure,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
   "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
 
 hover_3 <- paste(
   "AI Image:", ai_salary_majors_clean$ai_exposure_image,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
   "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
 
 hover_4 <- paste(
   "AI Image:", ai_salary_majors_clean$ai_exposure_image,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
   "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
 
 hover_5 <- paste(
   "AI Language:", ai_salary_majors_clean$ai_exposure_language,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
   "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
 
 hover_6 <- paste(
   "AI Language:", ai_salary_majors_clean$ai_exposure_language,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
   "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
 ```
 
@@ -76,7 +83,8 @@ p <- ai_salary_majors_clean %>%
   ggplot(aes(x = ai_exposure, y = median_starting_salary, text = hover_1)) +
   geom_point(alpha = 0.8, color = "lightblue") +
   theme_few() +
-  labs(x = "AI Exposure General", y = "Median Starting Salary") 
+  labs(x = "AI Exposure General", y = "Median Starting Salary") +
+  ggtitle("AI Exposure and Median Salaries by Broad Major Categories")
 
 ggplotly(p)
 ```
