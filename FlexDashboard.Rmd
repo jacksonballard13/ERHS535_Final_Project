@@ -160,6 +160,8 @@ interactive
 Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information.
 
 ## Column 
+-----------------------------------------------------------------------
+
 
 ### Differences in AI Exposure and Starting Salaries in Major Groups
 
@@ -252,9 +254,10 @@ ggplotly(exposure_major_plot, tooltip = "text")
 
 # Pay growth
 
- The dumbbell plot (connected dot plot) explores the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, offering an indication of how much pay grows in each field and whether growth may be related to AI exposure.
+ In the dumbbell plot (connected dot plot), explore the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, which indicates how much pay grows in each field and whether growth may be related to AI exposure.
  
 ## Column
+-----------------------------------------------------------------------
 
 ### Pay growth by field, shaded by AI exposure
 
