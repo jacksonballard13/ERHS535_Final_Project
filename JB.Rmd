@@ -27,6 +27,39 @@ ai_salary_majors_clean <- ai_salary_majors %>%
                                           broad_field_short %in% c("Homeland Security", "Foreign Languages", "Military Tech", "Legal") ~"Government and Legal")) 
 ```
 
+``` {r hover_setup, message = FALSE}
+library(scales)
+hover_1 <- paste(
+  "AI Exposure:", ai_salary_majors_clean$ai_exposure,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
+  "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
+
+hover_2 <- paste(
+  "AI Exposure:", ai_salary_majors_clean$ai_exposure,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
+  "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
+
+hover_3 <- paste(
+  "AI Image:", ai_salary_majors_clean$ai_exposure_image,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
+  "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
+
+hover_4 <- paste(
+  "AI Image:", ai_salary_majors_clean$ai_exposure_image,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
+  "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
+
+hover_5 <- paste(
+  "AI Language:", ai_salary_majors_clean$ai_exposure_language,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
+  "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
+
+hover_6 <- paste(
+  "AI Language:", ai_salary_majors_clean$ai_exposure_language,
+  "<br>Major Category:", ai_salary_majors_clean$broad_major_category,
+  "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
+```
+
 ``` {r base plot}
 library(tidyverse)
 library(plotly)
@@ -41,33 +74,6 @@ p <- ai_salary_majors_clean %>%
 
 ggplotly(p)
 ```
-``` {r hover_setup}
-library(scales)
-hover_1 <- paste(
-  "AI Exposure:", ai_salary_majors_clean$ai_exposure,
-  "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
-
-hover_2 <- paste(
-  "AI Exposure:", ai_salary_majors_clean$ai_exposure,
-  "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
-
-hover_3 <- paste(
-  "AI Image:", ai_salary_majors_clean$ai_exposure_image,
-  "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
-
-hover_4 <- paste(
-  "AI Image:", ai_salary_majors_clean$ai_exposure_image,
-  "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
-
-hover_5 <- paste(
-  "AI Language:", ai_salary_majors_clean$ai_exposure_language,
-  "<br>Starting Salary:", scales::dollar(ai_salary_majors_clean$median_starting_salary))
-
-hover_6 <- paste(
-  "AI Language:", ai_salary_majors_clean$ai_exposure_language,
-  "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
-```
-
 
 ``` {r interactive_plot}
 interactive <- ggplotly(p, tooltip = "text") %>%
@@ -116,6 +122,7 @@ interactive <- ggplotly(p, tooltip = "text") %>%
              yaxis = list(title = "Median 4 Year Salary"))),
         label = "AI Language & 4 Year Salary")))))
 ```
+
 
 
 ``` {r plot_2}
