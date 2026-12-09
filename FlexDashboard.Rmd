@@ -38,6 +38,11 @@ ai_salary_majors_clean <- ai_salary_majors %>%
 
 ```
 
+Data Explanation {.sidebar, data-width=300}
+-----------------------------------------------------------------------
+The data is pulled from 3 places. Starting salaries data come from the U.S. Department of Education's College Scorecard (U.S. Department of Education, n.d.) which contains information on salaries one year after graduating with a bachelor's degree and also four years after. AI's ability to overlap with a degree's typical job duties is called 'AI Exposure' and is from the AI Occupational Exposure (AIOE) index from Felten, Raj and Seamans (2021). It is standardized to a mean of 0 (neutral) with a standard deviation of 1 to either side (Galvan, 2026). Values that are negative are less exposed, while values that are positive are more exposed to AI. 
+
+
 AI Exposure by Major Category
 =======================================================================
 
