@@ -89,6 +89,7 @@ p <- ai_salary_majors_clean %>%
   ggplot(aes(x = ai_exposure, y = median_starting_salary, text = hover_1)) +
   geom_point(alpha = 0.8, color = "lightblue") +
   theme_few() +
+  scale_y_continuous(labels = scales::label_dollar(scale = 1e-3, suffix = "K")) +
   labs(x = "AI Exposure General", y = "Median Starting Salary") +
   ggtitle("AI Exposure and Median Salaries by Broad Major Categories")
 
