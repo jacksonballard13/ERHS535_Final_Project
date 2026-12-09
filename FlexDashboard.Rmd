@@ -7,9 +7,7 @@ output:
     orientation: columns
     vertical_layout: fill
     source_code: embed
-
 ---
-
 
 ```{r global, include=FALSE}
 # load data in 'global' chunk so it can be shared by all users of the dashboard
@@ -24,7 +22,7 @@ ai_salary_majors <- read_csv("data/ai_salary_majors.csv") #data
 major_occupations <- read_csv("data/ai_salary_majors.csv") #data
 ```
 
-```{r}
+```{r clean data, include=FALSE}
 ai_salary_majors_clean <- ai_salary_majors %>%
   mutate(broad_major_category = case_when(broad_field_short %in% 
                                             c("Computer Science", "Engineering", "Engineering Tech", "Mathematics & Statistics", "Physical Sciences", "Science Tech", "Architecture") ~ "STEM",
@@ -38,14 +36,22 @@ ai_salary_majors_clean <- ai_salary_majors %>%
 
 ```
 
+# AI Exposure by Major Category
 
+Column
+-----------------------------------------------------------------------
 
-AI Exposure by Major Category
-=======================================================================
+### AI Exposure, College Majors, and Salary {data-height=250}
 
-This page allows you to explore the relationship between majors' exposure to artificial intelligence and their median salaries. The dropdown menu allows the plot to update the x and y-axes so that you can view three different types of AI exposures (general, language, and image). It also allows you to view the relationship with median starting salary and median salary after four years. It is a plotly, so you can hover over each data point and see three fields of information. You can see the exact value for the AI exposure, the exact salary, and the category that the major falls into. 
+**About the Data and Sources** 
 
-``` {r hover_setup, message = FALSE}
+The data is pulled from 3 places. Starting salaries data come from the U.S. Department of Education's College Scorecard (U.S. Department of Education, n.d.) which contains information on salaries one year after graduating with a bachelor's degree and also four years after. AI's ability to overlap with a degree's typical job duties is called 'AI Exposure' and is from the AI Occupational Exposure (AIOE) index from Felten, Raj and Seamans (2021). It is standardized to a mean of 0 (neutral) with a standard deviation of 1 to either side (Galvan, 2026). Values that are negative are less exposed, while values that are positive are more exposed to AI.
+
+**Exploring**
+
+This page allows you to explore the relationship between majors' exposure to artificial intelligence and their median salaries. The dropdown menu allows the plot to update the x and y-axes so that you can view three different types of AI exposures (general, language, and image). It also allows you to view the relationship with median starting salary and median salary after four years. It is a plotly, so you can hover over each data point and see three fields of information. You can see the exact value for the AI exposure, the exact salary, and the category that the major falls into.
+
+```{r hover_setup, message = FALSE}
 library(scales)
 hover_1 <- paste(
   "AI Exposure:", ai_salary_majors_clean$ai_exposure,
@@ -78,7 +84,7 @@ hover_6 <- paste(
   "<br>4 Year Salary:", scales::dollar(ai_salary_majors_clean$median_salary_4yr))
 ```
 
-``` {r base plot, include = FALSE}
+```{r base plot, include = FALSE}
 p <- ai_salary_majors_clean %>%
   ggplot(aes(x = ai_exposure, y = median_starting_salary, text = hover_1)) +
   geom_point(alpha = 0.8, color = "lightblue") +
@@ -89,8 +95,7 @@ p <- ai_salary_majors_clean %>%
 ggplotly(p)
 ```
 
-
-``` {r interactive_plot}
+```{r interactive_plot}
 interactive <- ggplotly(p, tooltip = "text") %>%
   layout(title = list(
     text = "AI Exposure and Median Salaries by Broad Major Categories", 
@@ -147,16 +152,11 @@ interactive <- ggplotly(p, tooltip = "text") %>%
 interactive
 ```
 
+# AI Exposure and Salary
 
+Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information. In the dumbbell plot (connected dot plot), explore the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, which indicates how much pay grows in each field and whether growth may be related to AI exposure.
 
-AI Exposure and Salary
-=======================================================================
-
-
-Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information. In the dumbbell plot (connected dot plot), explore the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, which indicates how much pay grows in each field and whether growth may be related to AI exposure.  
-
-Column {data-width=800}
------------------------------------------------------------------------
+## Column {data-width="800"}
 
 ### Differences in AI Exposure and Starting Salaries in Major Groups
 
@@ -209,8 +209,7 @@ ggplotly(mad_facet) |>
   
 ```
 
-
-###  Which majors are most suseptible to AI?
+### Which majors are most suseptible to AI?
 
 ```{r}
 # additional set-up for plotly ---------------------------------------------
@@ -242,8 +241,7 @@ exposure_major_plot <- ggplot(ai_exposure_by_major,
 ggplotly(exposure_major_plot, tooltip = "text")
 ```
 
-Column
------------------------------------------------------------------------
+## Column
 
 ### Pay growth by field, shaded by AI exposure
 
@@ -272,12 +270,11 @@ ggplot(field_summary, aes(y = broad_field_short)) +
   theme_minimal()
 ```
 
-All Data 
-=======================================================================
+# All Data
 
 This table has all the data used to make the graphs in the other tabs. If you would like to view the data is this way, you can utilize built in tools like the sorting function (grey arrows next to the field names) or the search tool (built in below the field names). With these options you can easily navigate through and filter the data. Thanks and have fun!
 
-```{r datatable} 
+```{r datatable}
 library(DT)
 datatable(ai_salary_majors_clean, class = 'cell-border stripe', 
           filter = 'top', options = list(pageLength = 25, autoWidth = TRUE),
@@ -301,4 +298,3 @@ datatable(ai_salary_majors_clean, class = 'cell-border stripe',
                  currency = "$", digits = 0)
   
 ```
-
