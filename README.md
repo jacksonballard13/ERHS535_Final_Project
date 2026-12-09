@@ -1,9 +1,4 @@
----
 
-editor_options: 
-  markdown: 
-    wrap: 72
----
 
 **College Majors and AI: Who is Doing My Job FlexDashboard**
 
