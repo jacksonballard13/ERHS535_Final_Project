@@ -41,7 +41,7 @@ ai_salary_majors_clean <- ai_salary_majors %>%
 Column
 -----------------------------------------------------------------------
 
-### AI Exposure, College Majors, and Salary {data-height=250}
+### AI Exposure, College Majors, and Salary {data-height=175}
 
 **About the Data and Sources** 
 
@@ -95,6 +95,8 @@ p <- ai_salary_majors_clean %>%
 ggplotly(p)
 ```
 
+### AI Exposure and Median Salaries by Broad Major Categories
+
 ```{r interactive_plot}
 interactive <- ggplotly(p, tooltip = "text") %>%
   layout(title = list(
@@ -147,7 +149,7 @@ interactive <- ggplotly(p, tooltip = "text") %>%
         list(xaxis = list(title = "AI Language"),
              yaxis = list(title = "Median 4 Year Salary"))),
         label = "AI Language & 4 Year Salary")))), 
-    margin = list(l = 80, r = 80, t = 80, b = 80), 
+    margin = list(l = 80, r = 40, t = 50, b = 60), 
     autosize = TRUE)
 interactive
 ```
