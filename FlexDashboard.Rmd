@@ -157,9 +157,9 @@ interactive
 
 # AI Exposure and Salary
 
-Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information. In the dumbbell plot (connected dot plot), explore the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, which indicates how much pay grows in each field and whether growth may be related to AI exposure.
+Explore trends in AI exposure and salary changes across major groups! All majors have been categorized into 8 groups for cleaner comparisons and improved readability. Investigate differences within each major group using the faceted plot. In the boxplots, compare AI exposure distribution within major categories. Hover over outliers and boxes for more detailed information.
 
-## Column {data-width="800"}
+## Column 
 
 ### Differences in AI Exposure and Starting Salaries in Major Groups
 
@@ -171,11 +171,10 @@ total_grad <- ai_salary_majors_clean %>%
   summarize(total = sum(n_graduates, na.rm = TRUE))
 
 #make labels for plot ---------------------------------------------------
-short_names <- c(
-  "Health and Life Sciences" = "Health/Life Sci.",
-  "Business and Policy"      = "Business/Policy",
-  "Arts and Humanities"      = "Arts/Humanities",
-  "Government and Legal"     = "Gov't/Legal")
+short_names <- c("Health and Life Sciences" = "Health/Life Sci.",
+                 "Business and Policy"      = "Business/Policy",
+                 "Arts and Humanities"      = "Art/Humanities",
+                 "Government and Legal"     = "Gov't/Legal")
 plot_total <- setNames(
   paste0(coalesce(unname(
     short_names[as.character(total_grad$broad_major_category)]),
@@ -206,14 +205,14 @@ mad_facet <- ggplot(facet_plot, aes(median_starting_salary, ai_exposure)) +
         strip.text = element_text(size = 7, margin = margin(4, 0, 4, 0)))
  
 ggplotly(mad_facet) |>
-   add_annotations(
+  add_annotations(
     text = "Median Starting Salary",
     x = 0.5, xref = "paper", xanchor = "center",
     y = 0,   yref = "paper", yanchor = "top",
     yshift = -55,                       
     showarrow = FALSE, font = list(size = 12)) |>
   layout(
-    margin = list(l = 60, r = 20, t = 45, b = 70), 
+    margin = list(l = 60, r = 20, t = 45, b = 75), 
     autosize = TRUE) |> 
   config(displayModeBar = FALSE) 
   
@@ -251,6 +250,10 @@ exposure_major_plot <- ggplot(ai_exposure_by_major,
 ggplotly(exposure_major_plot, tooltip = "text")
 ```
 
+# Pay growth
+
+ In the dumbbell plot (connected dot plot), explore the median salary of graduates in each field one year after graduation with their median salary four years after. The color of each connecting bar shows how exposed that field is to AI, which indicates how much pay grows in each field and whether growth may be related to AI exposure.
+ 
 ## Column
 
 ### Pay growth by field, shaded by AI exposure
