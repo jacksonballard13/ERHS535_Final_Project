@@ -38,7 +38,7 @@ ai_salary_majors_clean <- ai_salary_majors %>%
 
 ```
 
-Jackson's Graph
+AI Exposure by Major Category
 =======================================================================
 
 Testing how documentation and instructions will look in the flexdashboard. blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah blahblah blah
@@ -88,7 +88,7 @@ interactive <- ggplotly(p, tooltip = "text") %>%
     font = list(size = 15)),
     updatemenus = list(
     list(type = "dropdown", 
-         x = 0.1, xanchor = "right",
+         x = .77, xanchor = "left",
          y = 1.02, yanchor = "bottom",
          buttons = list(list(method = "update", args = list(
         list(x = list(ai_salary_majors_clean$ai_exposure),
@@ -139,7 +139,7 @@ interactive
 
 
 
-Madeleine's + Emma's Graphs
+AI Exposure and Salary
 =======================================================================
 
 
@@ -264,9 +264,7 @@ ggplot(field_summary, aes(y = broad_field_short)) +
 
 Data 
 =======================================================================
-Todo: 
-- Hide CIP4 column from rendered table
-- Rename columns for people viewing
+
 
 
 ```{r datatable} 
@@ -288,10 +286,6 @@ datatable(ai_salary_majors_clean, class = 'cell-border stripe',
             "Institutions"            = "n_institutions",
             "Graduates"               = "n_graduates" , 
             "Broad Major" = "broad_major_category"
-          ),
-          caption = htmltools::tags$caption(
-            style = 'caption-side: top;text-align: left;',
-            'Table 1: ', htmltools::em('This is a simple caption for the table.')
           )) |>
   formatCurrency(c("Median Starting Salary", "Median Salary (4 Years)"),
                  currency = "$", digits = 0)
