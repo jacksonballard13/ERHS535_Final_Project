@@ -1,5 +1,5 @@
 ---
-title: "ERHS 535 AI Ability and Job Overlap"
+title: "College Majors and AI: Who is Doing My Job"
 runtime: shiny 
 
 output: 
